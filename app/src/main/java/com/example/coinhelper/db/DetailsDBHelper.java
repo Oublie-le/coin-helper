@@ -15,7 +15,14 @@ public class DetailsDBHelper extends SQLiteOpenHelper {
     public static final String COLUMN_OPERATION = "operation";
     public static final String COLUMN_MONEY = "money";
     public static final String COLUMN_ICON = "icon";
-
+    public static final String CREATE_DETAILS_TABLE = "CREATE TABLE " + TABLE_DETAILS + "("
+            + COLUMN_USERNAME + " TEXT,"
+            + COLUMN_DATE + " TEXT,"
+            + COLUMN_OPERATION + " TEXT,"
+            + COLUMN_MONEY + " REAL,"
+            + COLUMN_ICON + " INTEGER,"
+            + "FOREIGN KEY (" + COLUMN_USERNAME + ") REFERENCES user_table(username) ON DELETE CASCADE ON UPDATE CASCADE"
+            + ")";
     public DetailsDBHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
@@ -30,14 +37,7 @@ public class DetailsDBHelper extends SQLiteOpenHelper {
 //                + COLUMN_ICON + " INTEGER,"
 //                + "FOREIGN KEY (" + COLUMN_USERNAME + ") REFERENCES user_table(username) ON DELETE CASCADE"
 //                + ")";
-        String CREATE_DETAILS_TABLE = "CREATE TABLE " + TABLE_DETAILS + "("
-                + COLUMN_USERNAME + " TEXT,"
-                + COLUMN_DATE + " TEXT,"
-                + COLUMN_OPERATION + " TEXT,"
-                + COLUMN_MONEY + " REAL,"
-                + COLUMN_ICON + " INTEGER,"
-                + "FOREIGN KEY (" + COLUMN_USERNAME + ") REFERENCES user_table(username) ON DELETE CASCADE ON UPDATE CASCADE"
-                + ")";
+
         db.execSQL(CREATE_DETAILS_TABLE);
     }
 

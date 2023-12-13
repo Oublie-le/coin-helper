@@ -22,6 +22,7 @@ public class TypeAdapter extends BaseAdapter {
         this.mTypeList = typeList;
         // 其他初始化操作...
     }
+
     @Override
     public int getCount() {
         return mTypeList.size();
@@ -37,7 +38,7 @@ public class TypeAdapter extends BaseAdapter {
         return position;
     }
 
-//    @Override
+    //    @Override
 //    public View getView(int position, View convertView, ViewGroup parent) {
 //        if (convertView == null) {
 //            LayoutInflater inflater = (LayoutInflater) mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
@@ -52,26 +53,25 @@ public class TypeAdapter extends BaseAdapter {
 //        }
 //        return convertView;
 //    }
-public View getView(int position, View convertView, ViewGroup parent) {
-    if (convertView == null) {
-        LayoutInflater inflater = (LayoutInflater) mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-        convertView = inflater.inflate(R.layout.item_type, null);
+    public View getView(int position, View convertView, ViewGroup parent) {
+        if (convertView == null) {
+            LayoutInflater inflater = (LayoutInflater) mContext.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+            convertView = inflater.inflate(R.layout.item_type, null);
+        }
+
+        TextView typename = convertView.findViewById(R.id.type_name);
+        ImageView imageView = convertView.findViewById(R.id.type_image);
+
+        // 获取当前位置对应的 Type 对象
+        Type currentType = mTypeList.get(position);
+
+        // 设置 TextView 和 ImageView 的内容为当前 Type 对象的属性值
+        typename.setText(currentType.getTypeName());
+        imageView.setImageResource(currentType.getsImageId());
+
+        // 输出当前 Type 对象的信息（可选）
+        System.out.println(currentType.toString());
+
+        return convertView;
     }
-
-    TextView typename = convertView.findViewById(R.id.type_name);
-    ImageView imageView = convertView.findViewById(R.id.type_image);
-
-    // 获取当前位置对应的 Type 对象
-    Type currentType = mTypeList.get(position);
-
-    // 设置 TextView 和 ImageView 的内容为当前 Type 对象的属性值
-    typename.setText(currentType.getTypeName());
-    imageView.setImageResource(currentType.getsImageId());
-
-    // 输出当前 Type 对象的信息（可选）
-    System.out.println(currentType.toString());
-
-    return convertView;
-}
-
 }
