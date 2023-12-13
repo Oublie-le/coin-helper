@@ -1,5 +1,6 @@
 package com.example.coinhelper.Fragment;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
@@ -7,8 +8,15 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.GridView;
+import android.widget.Toast;
 
+import com.example.coinhelper.Adapter.TypeAdapter;
+import com.example.coinhelper.Bean.Type;
 import com.example.coinhelper.R;
+import com.example.coinhelper.db.TypeDBHelper;
+
+import java.util.List;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -55,12 +63,22 @@ public class OutcomeFragment extends Fragment {
             mParam1 = getArguments().getString(ARG_PARAM1);
             mParam2 = getArguments().getString(ARG_PARAM2);
         }
+
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_outcome, container, false);
+        View view = inflater.inflate(R.layout.fragment_outcome, container, false);
+        GridView TypeGridView = view.findViewById(R.id.frag_record_gv);
+        TypeDBHelper typeDBHelper=new TypeDBHelper(requireContext());
+        List<Type> typeList =  typeDBHelper.getTypesByKind(0);
+        TypeAdapter typeAdapter = new TypeAdapter(requireContext(),typeList);
+        TypeGridView.setAdapter(typeAdapter);
+
+        return view;
     }
+
+
 }
