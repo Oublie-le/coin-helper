@@ -7,6 +7,9 @@ import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+
 import com.example.coinhelper.R;
 import com.example.coinhelper.Bean.AccountBean;
 
@@ -87,7 +90,7 @@ public class AccountAdapter extends BaseAdapter {
     class ViewHolder{
         ImageView typeIv;
         TextView typeTv , beizhuTv , timeTv , moneyTv;
-        public ViewHolder(View view){
+        public ViewHolder(@NonNull View view){
             typeIv = view.findViewById(R.id.item_details_iv);
             typeTv = view.findViewById(R.id.item_details_tv_title);
             beizhuTv = view.findViewById(R.id.item_details_tv_beizhu);

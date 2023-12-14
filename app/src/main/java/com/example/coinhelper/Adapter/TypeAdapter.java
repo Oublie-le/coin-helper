@@ -16,13 +16,18 @@ import java.util.List;
 public class TypeAdapter extends BaseAdapter {
     private Context mContext;
     private List<Type> mTypeList;
-
+    private int selectPos = 0; // 表示选中的位置
     public TypeAdapter(Context context, List<Type> typeList) {
         this.mContext = context;
         this.mTypeList = typeList;
         // 其他初始化操作...
     }
-
+    public int getSelectPos(){
+        return this.selectPos;
+    }
+    public void setSelectPos(int selectPos){
+        this.selectPos = selectPos;
+    }
     @Override
     public int getCount() {
         return mTypeList.size();
@@ -71,7 +76,11 @@ public class TypeAdapter extends BaseAdapter {
 
         // 输出当前 Type 对象的信息（可选）
         System.out.println(currentType.toString());
-
+        if(selectPos == position){
+            imageView.setImageResource(currentType.getsImageId());
+        }else{
+            imageView.setImageResource(currentType.getImageId());
+        }
         return convertView;
     }
 }

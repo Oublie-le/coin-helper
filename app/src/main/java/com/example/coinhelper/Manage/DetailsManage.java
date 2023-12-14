@@ -1,12 +1,19 @@
 package com.example.coinhelper.Manage;
 
+import android.annotation.SuppressLint;
 import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 import com.example.coinhelper.Bean.Details;
+import com.example.coinhelper.Bean.User;
 import com.example.coinhelper.db.DetailsDBHelper;
+import com.example.coinhelper.db.UserDBHelper;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class DetailsManage {
     private SQLiteOpenHelper dbHelper;
@@ -22,9 +29,34 @@ public class DetailsManage {
         values.put(DetailsDBHelper.COLUMN_DATE,details.getDate());
         values.put(DetailsDBHelper.COLUMN_USERNAME,details.getUsername());
         values.put(DetailsDBHelper.COLUMN_OPERATION,details.getOperation());
+        values.put(DetailsDBHelper.COLUMN_OTHER,details.getOther());
 
         long id = db.insert(DetailsDBHelper.TABLE_DETAILS,null,values);
         db.close();
         return id;
+    }
+    @SuppressLint("Range")
+    public List<Details> getAllDetils(){
+        List<Details> detailsList = new ArrayList<Details>();
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        Cursor cursor = db.query(DetailsDBHelper.TABLE_DETAILS, null, null, null, null, null, null);
+        if (cursor != null && cursor.moveToFirst()) {
+            do {
+                Details details = new Details();
+                // 从数据库中提取用户信息，并创建User对象
+                details.setUsername(cursor.getString(cursor.getColumnIndex(DetailsDBHelper.COLUMN_USERNAME)));
+                details.setIcon(cursor.getInt(cursor.getColumnIndex(DetailsDBHelper.COLUMN_ICON)));
+                details.setDate(cursor.getString(cursor.getColumnIndex(DetailsDBHelper.COLUMN_DATE)));
+                details.setMoney(cursor.getDouble(cursor.getColumnIndex(DetailsDBHelper.COLUMN_MONEY)));
+                details.setOperation(cursor.getString(cursor.getColumnIndex(DetailsDBHelper.COLUMN_OPERATION)));
+                details.setOther(cursor.getString(cursor.getColumnIndex(DetailsDBHelper.COLUMN_OTHER)));
+
+                detailsList.add(details);
+            } while (cursor.moveToNext());
+            cursor.close();
+        }
+        db.close();
+        return detailsList;
     }
 }

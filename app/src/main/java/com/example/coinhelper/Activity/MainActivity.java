@@ -20,6 +20,7 @@ import android.widget.ImageView;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import com.example.coinhelper.Bean.User;
 import com.example.coinhelper.Fragment.DetailsFragment;
 import com.example.coinhelper.Fragment.MineFragment;
 import com.example.coinhelper.R;
@@ -32,7 +33,7 @@ import java.util.List;
 public class MainActivity extends AppCompatActivity {
     private ViewPager viewPager;
     private BottomNavigationView bottomNavigationView;
-
+    public static User USER;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

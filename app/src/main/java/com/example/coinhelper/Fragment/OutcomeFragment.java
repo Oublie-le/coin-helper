@@ -11,19 +11,25 @@ import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.EditText;
 import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.example.coinhelper.Activity.MainActivity;
 import com.example.coinhelper.Adapter.TypeAdapter;
+import com.example.coinhelper.Bean.Details;
 import com.example.coinhelper.Bean.Type;
+import com.example.coinhelper.Manage.DetailsManage;
 import com.example.coinhelper.R;
 import com.example.coinhelper.db.TypeDBHelper;
 import com.example.coinhelper.utils.KeyBoardUtils;
+import com.example.coinhelper.utils.Sseion;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -53,6 +59,11 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
     EditText moneyEt;
     ImageView typeIv;
     GridView typeGv;
+    Type type;
+    TypeAdapter typeAdapter;
+    List<Type> typeList;
+    Boolean paramBean = false;  //判断是否是值传递过来了
+    Details details;
     public OutcomeFragment() {
         // Required empty public constructor
     }
@@ -88,16 +99,26 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+
+        if(!paramBean) {
+            details = new Details();
+            details.setOperation("其他");
+            details.setUsername(Sseion.USER.getUsername());
+            details.setIcon(R.mipmap.ic_qita_fs);
+            details.setOther("");
+        }
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_outcome, container, false);
         GridView TypeGridView = view.findViewById(R.id.frag_record_gv);
         TypeDBHelper typeDBHelper=new TypeDBHelper(requireContext());
-        List<Type> typeList =  typeDBHelper.getTypesByKind(0);
+         typeList =  typeDBHelper.getTypesByKind(0);
         TypeAdapter typeAdapter = new TypeAdapter(requireContext(),typeList);
         TypeGridView.setAdapter(typeAdapter);
         liveTimeText = view.findViewById(R.id.frag_record_tv_time);
-        startUpdatingTime();
+        updateTime();
         initView(view);
+        getGridViewListener();
+        loadDataToGridView();
         return view;
     }
     /*获取当前时间*/
@@ -116,9 +137,9 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
         // 获取当前时间
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy年MM月dd日 HH:mm", Locale.getDefault());
         String currentTime = sdf.format(new Date());
-
         // 更新 TextView 显示的时间
         liveTimeText.setText(currentTime);
+        details.setDate((String) liveTimeText.getText());
     }
     @Override
     public void onDestroy() {
@@ -136,7 +157,14 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
         beizhu.setOnClickListener(this);
         timeTv.setOnClickListener(this);
 
-
+        if(paramBean) {
+            typeIv.setImageResource(details.getIcon());
+            typeTv.setText(details.getOperation());
+            moneyEt.setText(details.getMoney()+"");
+            moneyEt.setSelection(String.valueOf(details.getMoney()).length());
+            beizhu.setText(details.getOther()==null?"":details.getOther());
+            timeTv.setText(details.getDate());
+        }
 
         // 让自定义的键盘显示出来
         KeyBoardUtils keyBoardUtils = new KeyBoardUtils(keyboardView, moneyEt);
@@ -162,10 +190,19 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
                     }
                 }
                 float money = Float.parseFloat(moneyStr);
+                details.setMoney(money);
+                // 获取记录的信息，插入到数据库中
+                saveAccountToDb();
                 // 返回上一级
                 getActivity().finish();
             }
         });
+    }
+
+    private void saveAccountToDb() {
+        DetailsManage detailsManage = new DetailsManage(requireContext());
+        detailsManage.addDetails(details);
+        System.out.println(details.toString());
     }
 
     @Override
@@ -184,5 +221,31 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
 
     private void showTimeDialog() {
 
+    }
+    /*获取GV的点击事件*/
+    private void getGridViewListener() {
+        typeGv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                typeAdapter.setSelectPos(position);
+                typeAdapter.notifyDataSetChanged(); //显示绘制
+                type  = typeList.get(position);
+                String typeName = type.getTypeName();
+                typeTv.setText(typeName);
+                details.setOperation(typeName);
+                int sImageId = type.getsImageId();
+                typeIv.setImageResource(sImageId);
+                details.setIcon(sImageId);
+            }
+        });
+    }
+    public void setAccountBeanBean(Details details){
+        this.details = details;
+        paramBean = true;
+    }
+
+    void loadDataToGridView() {
+        typeAdapter = new TypeAdapter(getContext(), typeList);
+        typeGv.setAdapter(typeAdapter);
     }
 }

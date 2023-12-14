@@ -17,7 +17,9 @@ public class Details {
         this.icon = icon;
         this.other = other;
     }
+    public Details(){
 
+    }
     // toString() 方法
     @Override
     public String toString() {
@@ -27,6 +29,7 @@ public class Details {
                 ", operation='" + operation + '\'' +
                 ", money=" + money +
                 ", icon=" + icon +
+                ", other=" + other+
                 '}';
     }
 

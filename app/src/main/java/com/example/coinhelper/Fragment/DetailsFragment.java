@@ -20,6 +20,9 @@ import android.widget.TextView;
 
 import com.example.coinhelper.Activity.RecordActivity;
 import com.example.coinhelper.Activity.SearchActivity;
+import com.example.coinhelper.Adapter.DetailsAdapter;
+import com.example.coinhelper.Bean.Details;
+import com.example.coinhelper.Manage.DetailsManage;
 import com.example.coinhelper.R;
 
 import java.util.Calendar;
@@ -122,6 +125,12 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
         //setLVLongClickListener();
         registerForContextMenu(todayLv);
         setScrollListener();
+        DetailsManage detailsManage = new DetailsManage(requireContext());
+        List<Details> detailsList = detailsManage.getAllDetils();
+        DetailsAdapter detailsAdapter = new DetailsAdapter(requireContext(),detailsList);
+        ListView listViewDetailView = view.findViewById(R.id.main_lv);
+        listViewDetailView.setAdapter(detailsAdapter);
+
     }
     private void setScrollListener() {
         //添加滑动事件监听
