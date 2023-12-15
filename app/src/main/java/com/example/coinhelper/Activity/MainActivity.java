@@ -6,6 +6,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.fragment.app.FragmentTransaction;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager.widget.ViewPager;
 
 import android.content.Intent;
@@ -24,6 +25,7 @@ import com.example.coinhelper.Bean.User;
 import com.example.coinhelper.Fragment.DetailsFragment;
 import com.example.coinhelper.Fragment.MineFragment;
 import com.example.coinhelper.R;
+import com.example.coinhelper.utils.MySharedViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.util.ArrayList;

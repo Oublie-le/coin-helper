@@ -9,7 +9,7 @@ import android.os.Bundle;
 import com.example.coinhelper.Bean.User;
 import com.example.coinhelper.Manage.UserManager;
 import com.example.coinhelper.R;
-import com.example.coinhelper.utils.Sseion;
+import com.example.coinhelper.utils.MySesseion;
 import com.google.android.material.snackbar.Snackbar;
 
 import android.content.Intent;
@@ -55,7 +55,7 @@ public class LoginActivity extends AppCompatActivity {
                 User loggedInUser = userManager.login(user);
                 if (loggedInUser != null) {
                     Log.e(TAG, "登录成功");
-                    Sseion.USER.setUsername(username);
+                    MySesseion.USER.setUsername(username);
                     startActivity(new Intent(LoginActivity.this, MainActivity.class));
                     finish();
                 } else {

@@ -128,9 +128,11 @@ public class KeyBoardUtils {
      * 隐藏键盘的方法
       */
     public void hideKeyboard(){
+
         int visibility = keyboardView.getVisibility();
         if(visibility == View.VISIBLE || visibility == View.INVISIBLE){
             keyboardView.setVisibility(View.GONE);
         }
+        System.out.println("隐藏键盘的方法");
     }
 }

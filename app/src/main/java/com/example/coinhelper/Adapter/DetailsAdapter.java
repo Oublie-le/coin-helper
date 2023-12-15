@@ -28,6 +28,10 @@ public class DetailsAdapter extends BaseAdapter {
         Calendar calendar = Calendar.getInstance();
     }
 
+    public DetailsAdapter() {
+
+    }
+
     @Override
     public int getCount() {
         return detailsList.size();
@@ -64,12 +68,16 @@ public class DetailsAdapter extends BaseAdapter {
         }
 
         Details details = detailsList.get(position);
-        viewHolder.otherTextView.setText(details.getUsername());
+        viewHolder.otherTextView.setText(details.getOther());
         viewHolder.dateTextView.setText(details.getDate());
         viewHolder.operationTextView.setText(details.getOperation());
         viewHolder.moneyTextView.setText(String.valueOf(details.getMoney()));
         viewHolder.iconImageView.setImageResource(details.getIcon());
         return convertView;
+    }
+
+    public void updateDetailsList(List<Details> updatedDetails) {
+        this.detailsList = updatedDetails;
     }
 
     private class ViewHolder {

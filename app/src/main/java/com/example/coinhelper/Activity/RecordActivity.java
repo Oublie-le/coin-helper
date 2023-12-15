@@ -8,7 +8,6 @@ import android.os.Bundle;
 import android.view.View;
 
 import com.example.coinhelper.Adapter.RecordPageAdapter;
-import com.example.coinhelper.Bean.AccountBean;
 import com.example.coinhelper.Bean.Details;
 import com.example.coinhelper.Fragment.IncomeFragment;
 import com.example.coinhelper.Fragment.OutcomeFragment;

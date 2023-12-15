@@ -1,24 +1,30 @@
 package com.example.coinhelper.Fragment;
 
-import android.content.Intent;
+import android.app.AlertDialog;
+import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
+import android.content.DialogInterface;
 import android.inputmethodservice.KeyboardView;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 
 import android.os.Handler;
+import android.text.InputType;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
+import android.widget.DatePicker;
 import android.widget.EditText;
 import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.TimePicker;
 import android.widget.Toast;
 
-import com.example.coinhelper.Activity.MainActivity;
+import com.example.coinhelper.Adapter.DetailsAdapter;
 import com.example.coinhelper.Adapter.TypeAdapter;
 import com.example.coinhelper.Bean.Details;
 import com.example.coinhelper.Bean.Type;
@@ -26,10 +32,9 @@ import com.example.coinhelper.Manage.DetailsManage;
 import com.example.coinhelper.R;
 import com.example.coinhelper.db.TypeDBHelper;
 import com.example.coinhelper.utils.KeyBoardUtils;
-import com.example.coinhelper.utils.Sseion;
+import com.example.coinhelper.utils.MySesseion;
 
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -64,6 +69,7 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
     List<Type> typeList;
     Boolean paramBean = false;  //判断是否是值传递过来了
     Details details;
+    private KeyBoardUtils keyBoardUtils;
     public OutcomeFragment() {
         // Required empty public constructor
     }
@@ -103,7 +109,7 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
         if(!paramBean) {
             details = new Details();
             details.setOperation("其他");
-            details.setUsername(Sseion.USER.getUsername());
+            details.setUsername(MySesseion.USER.getUsername());
             details.setIcon(R.mipmap.ic_qita_fs);
             details.setOther("");
         }
@@ -167,7 +173,7 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
         }
 
         // 让自定义的键盘显示出来
-        KeyBoardUtils keyBoardUtils = new KeyBoardUtils(keyboardView, moneyEt);
+        keyBoardUtils = new KeyBoardUtils(keyboardView, moneyEt);
         keyBoardUtils.showKeyboard();
         // 设置接口，监听确定键盘被点击
         keyBoardUtils.setOnEnsureListener(new KeyBoardUtils.OnEnsureListener() {
@@ -193,6 +199,15 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
                 details.setMoney(money);
                 // 获取记录的信息，插入到数据库中
                 saveAccountToDb();
+                DetailsManage detailsManage = new DetailsManage(requireContext());
+                List<Details> updatedDetailsList = detailsManage.getAllDetils();
+
+//                DetailsAdapter detailsAdapter = sharedViewModel.getDetailsAdapter();
+//                detailsAdapter.updateDetailsList(updatedDetailsList);
+//                detailsAdapter.notifyDataSetChanged();
+                MySesseion.DETAILSADAPTER.updateDetailsList(updatedDetailsList);
+                MySesseion.DETAILSADAPTER.notifyDataSetChanged();
+
                 // 返回上一级
                 getActivity().finish();
             }
@@ -209,18 +224,66 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
     public void onClick(View v) {
         int id = v.getId();
         if (id == R.id.frag_record_tv_time) {
+
+
             showTimeDialog();
         } else if (id == R.id.frag_record_tv_beizhu) {
+            keyBoardUtils.hideKeyboard();
             showDialog();
         }
     }
 
     private void showDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
+        builder.setTitle("输入备注");
 
+        // 设置备注输入框
+        final EditText input = new EditText(requireContext());
+        input.setInputType(InputType.TYPE_CLASS_TEXT);
+        builder.setView(input);
+
+        // 设置确定按钮
+        builder.setPositiveButton("确定", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                String userInput = input.getText().toString();
+                // 在这里使用用户输入的备注（userInput）
+                // 例如，将备注设置到合适的控件上
+                beizhu.setText(userInput);
+                details.setOther(userInput);
+                keyBoardUtils.showKeyboard();
+            }
+        });
+
+        // 设置取消按钮
+        builder.setNegativeButton("取消", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                dialog.cancel();
+                keyBoardUtils.showKeyboard();
+            }
+        });
+
+        // 创建并显示对话框
+        AlertDialog dialog = builder.create();
+        dialog.show();
     }
 
     private void showTimeDialog() {
-
+        Calendar calendar = Calendar.getInstance();
+        int year = calendar.get(Calendar.YEAR);
+        int month = calendar.get(Calendar.MONTH);
+        int dayOfMonth = calendar.get(Calendar.DAY_OF_MONTH);
+        DatePickerDialog.OnDateSetListener onDateSetListener =new DatePickerDialog.OnDateSetListener() {
+            @Override
+            public void onDateSet(DatePicker datePicker, int year, int month, int day) {
+                month = month+1;
+                String str = year+"年"+month+"月"+day+"日";//把日期变成字符串格式显示出来
+                timeTv.setText(str);//文本框显示的内容设置成经过逻辑处理后的日期
+                details.setDate(str);
+            }
+        };
+        new DatePickerDialog(requireContext(),3,onDateSetListener,year,month,dayOfMonth).show();
     }
     /*获取GV的点击事件*/
     private void getGridViewListener() {

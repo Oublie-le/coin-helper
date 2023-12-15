@@ -7,7 +7,10 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Observer;
+import androidx.lifecycle.ViewModelProvider;
 
+import android.se.omapi.Session;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -24,6 +27,8 @@ import com.example.coinhelper.Adapter.DetailsAdapter;
 import com.example.coinhelper.Bean.Details;
 import com.example.coinhelper.Manage.DetailsManage;
 import com.example.coinhelper.R;
+import com.example.coinhelper.utils.MySesseion;
+import com.example.coinhelper.utils.MySharedViewModel;
 
 import java.util.Calendar;
 import java.util.List;
@@ -44,6 +49,7 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
     // TODO: Rename and change types of parameters
     private String mParam1;
     private String mParam2;
+    private DetailsAdapter detailsAdapter;
 
 
     ListView todayLv;
@@ -102,6 +108,7 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_details, container, false);
 
+
         return view;
 //        return inflater.inflate(R.layout.fragment_details, container, false);
     }
@@ -112,6 +119,7 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
         initView(view);
         initTime();
         // 其他相关的设置监听器的操作
+
     }
     private void initView(View view) {
 
@@ -127,9 +135,11 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
         setScrollListener();
         DetailsManage detailsManage = new DetailsManage(requireContext());
         List<Details> detailsList = detailsManage.getAllDetils();
-        DetailsAdapter detailsAdapter = new DetailsAdapter(requireContext(),detailsList);
+         detailsAdapter = new DetailsAdapter(requireContext(),detailsList);
+        // 假设您有一个名为 detailsAdapter 的适配器对象
         ListView listViewDetailView = view.findViewById(R.id.main_lv);
         listViewDetailView.setAdapter(detailsAdapter);
+        MySesseion.DETAILSADAPTER = detailsAdapter;
 
     }
     private void setScrollListener() {
