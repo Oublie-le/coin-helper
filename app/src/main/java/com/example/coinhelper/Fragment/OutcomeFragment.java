@@ -200,7 +200,7 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
                 // 获取记录的信息，插入到数据库中
                 saveAccountToDb();
                 DetailsManage detailsManage = new DetailsManage(requireContext());
-                List<Details> updatedDetailsList = detailsManage.getAllDetils();
+                List<Details> updatedDetailsList = detailsManage.getAllDetailsByUsername(MySesseion.USER.getUsername());
 
 //                DetailsAdapter detailsAdapter = sharedViewModel.getDetailsAdapter();
 //                detailsAdapter.updateDetailsList(updatedDetailsList);

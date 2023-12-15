@@ -1,6 +1,5 @@
 package com.example.coinhelper.db;
 import android.annotation.SuppressLint;
-import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -66,7 +65,7 @@ public class TypeDBHelper extends SQLiteOpenHelper {
         db.execSQL(sql , new Object[]{"日用品" , R.mipmap.ic_riyongpin , R.mipmap.ic_riyongpin_fs , 0});
         db.execSQL(sql , new Object[]{"娱乐" , R.mipmap.ic_yule , R.mipmap.ic_yule_fs , 0});
         db.execSQL(sql , new Object[]{"零食" , R.mipmap.ic_lingshi , R.mipmap.ic_lingshi_fs , 0});
-        db.execSQL(sql , new Object[]{"烟酒茶" , R.mipmap.ic_yanjiu , R.mipmap.ic_yanjiu_fs , 0});
+        db.execSQL(sql , new Object[]{"烟酒茶" , R.mipmap.ic_yanjiu_fs , R.mipmap.ic_yanjiu_fs, 0});
         db.execSQL(sql , new Object[]{"学习" , R.mipmap.ic_xuexi , R.mipmap.ic_xuexi_fs , 0});
         db.execSQL(sql , new Object[]{"医疗" , R.mipmap.ic_yiliao , R.mipmap.ic_yiliao_fs , 0});
         db.execSQL(sql , new Object[]{"住宅" , R.mipmap.ic_zhufang , R.mipmap.ic_zhufang_fs , 0});

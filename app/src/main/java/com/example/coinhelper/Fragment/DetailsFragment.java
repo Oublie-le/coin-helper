@@ -15,6 +15,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AbsListView;
+import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -55,8 +56,7 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
     ListView todayLv;
     // 声明数据源
     ImageView searchIv;
-    Button btn_edit;
-    ImageButton btn_more;
+    ImageButton btn_edit;
     //    List<AccountBean> mDatas;
 //    AccountAdapter adapter;
     int year, month, day;
@@ -65,6 +65,7 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
     TextView topOutTv, topInTv, topbudgetTv, topConTv;
     ImageView topShowIv;
     SharedPreferences preferences;
+    List<Details> detailsList;
 
     int MENU_UPDATE = 0;
     int MENU_DELETE = 1;
@@ -118,6 +119,8 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
         // 在这里设置监听器
         initView(view);
         initTime();
+        addLVHeaderView();
+        setLVLongClickListener();
         // 其他相关的设置监听器的操作
 
     }
@@ -125,22 +128,36 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
 
         todayLv = view.findViewById(R.id.main_lv);
         btn_edit = view.findViewById(R.id.main_btn_edit);
-        btn_more = view.findViewById(R.id.main_btn_more);
+
         searchIv = view.findViewById(R.id.main_iv_search);
-        btn_more.setOnClickListener(this);
         btn_edit.setOnClickListener(this);
         searchIv.setOnClickListener(this);
         //setLVLongClickListener();
         registerForContextMenu(todayLv);
         setScrollListener();
         DetailsManage detailsManage = new DetailsManage(requireContext());
-        List<Details> detailsList = detailsManage.getAllDetils();
+         detailsList = detailsManage.getAllDetailsByUsername(MySesseion.USER.getUsername());
          detailsAdapter = new DetailsAdapter(requireContext(),detailsList);
         // 假设您有一个名为 detailsAdapter 的适配器对象
         ListView listViewDetailView = view.findViewById(R.id.main_lv);
         listViewDetailView.setAdapter(detailsAdapter);
         MySesseion.DETAILSADAPTER = detailsAdapter;
 
+    }
+    private void addLVHeaderView() {
+        // 将布局转换成view 对象
+        headerView = getLayoutInflater().inflate(R.layout.item_main_top, null);
+        todayLv.addHeaderView(headerView);
+        // 初始化控件
+        topOutTv = headerView.findViewById(R.id.item_mainlv_top_tv_out);
+        topInTv = headerView.findViewById(R.id.item_main_top_tv_in);
+        topbudgetTv = headerView.findViewById(R.id.item_mainlv_top_tv_budget);
+        topConTv = headerView.findViewById(R.id.item_mainlv_top_tv_day);
+//        topShowIv = headerView.findViewById(R.id.item_mainlv_top_iv_hide);
+
+        topbudgetTv.setOnClickListener(this);
+        headerView.setOnClickListener(this);
+//        topShowIv.setOnClickListener(this);
     }
     private void setScrollListener() {
         //添加滑动事件监听
@@ -153,17 +170,14 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
                     case SCROLL_STATE_FLING:
                         // 用户在手指离开屏幕之前，用力滑动一下，屏幕仍在下滑
                         btn_edit.setVisibility(View.INVISIBLE);
-                        btn_more.setVisibility(View.INVISIBLE);
                         break;
                     case SCROLL_STATE_IDLE:
                         //视图已停止滑动"
                         btn_edit.setVisibility(View.VISIBLE);
-                        btn_more.setVisibility(View.VISIBLE);
                         break;
                     case SCROLL_STATE_TOUCH_SCROLL:
                         // "手指没有离开屏幕，视图正在滑动"
                         btn_edit.setVisibility(View.INVISIBLE);
-                        btn_more.setVisibility(View.INVISIBLE);
                     default:
                         break;
                 }
@@ -195,8 +209,8 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
             // 在 DetailsFragment 中的某个方法中
             intent = new Intent(requireContext(), RecordActivity.class);
             startActivity(intent);
-
-        } else if (id == R.id.main_btn_more) {}
+        }
+//        } else if (id == R.id.main_btn_more) {}
 //            MoreDialog moreDialog = new MoreDialog(this);
 //            moreDialog.show();
 //            moreDialog.setDialogSize();
@@ -208,7 +222,24 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
         if (v == headerView) {
             // 头布局被点击了
 //            intent = new Intent(this, MonthOrYearCharActivity.class);
-            startActivity(intent);
+  //          startActivity(intent);
         }
+    }
+    private void setLVLongClickListener() {
+        todayLv.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
+            @Override
+            public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
+                if (position == 0) { // 表示点击了头布局
+                    return false;
+                }
+                // 注意，position是从1开始的，而集合是从0开始的
+                int pos = position - 1;
+                Details clickBean = detailsList.get(pos); // 获取点击的位置
+                // 弹出提示用户是否删除的对话框
+                //showDeleteItemDialog(clickBean);
+                System.out.println(clickBean.toString());
+                return false;
+            }
+        });
     }
 }

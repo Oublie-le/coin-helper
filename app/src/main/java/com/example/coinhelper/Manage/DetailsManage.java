@@ -59,4 +59,41 @@ public class DetailsManage {
         db.close();
         return detailsList;
     }
+
+    @SuppressLint("Range")
+    public List<Details> getAllDetailsByUsername(String username) {
+        List<Details> detailsList = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        String selection = DetailsDBHelper.COLUMN_USERNAME + "=?";
+        String[] selectionArgs = { username };
+
+        Cursor cursor = db.query(
+                DetailsDBHelper.TABLE_DETAILS,
+                null,
+                selection,
+                selectionArgs,
+                null,
+                null,
+                DetailsDBHelper.COLUMN_DATE + " DESC" // 按时间列递减排序
+        );
+
+        if (cursor != null && cursor.moveToFirst()) {
+            do {
+                Details details = new Details();
+                // 从数据库中提取用户信息，并创建Details对象
+                details.setUsername(cursor.getString(cursor.getColumnIndex(DetailsDBHelper.COLUMN_USERNAME)));
+                details.setIcon(cursor.getInt(cursor.getColumnIndex(DetailsDBHelper.COLUMN_ICON)));
+                details.setDate(cursor.getString(cursor.getColumnIndex(DetailsDBHelper.COLUMN_DATE)));
+                details.setMoney(cursor.getDouble(cursor.getColumnIndex(DetailsDBHelper.COLUMN_MONEY)));
+                details.setOperation(cursor.getString(cursor.getColumnIndex(DetailsDBHelper.COLUMN_OPERATION)));
+                details.setOther(cursor.getString(cursor.getColumnIndex(DetailsDBHelper.COLUMN_OTHER)));
+
+                detailsList.add(details);
+            } while (cursor.moveToNext());
+            cursor.close();
+        }
+        db.close();
+        return detailsList;
+    }
+
 }

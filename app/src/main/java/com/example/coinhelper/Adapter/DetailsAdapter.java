@@ -94,4 +94,5 @@ public class DetailsAdapter extends BaseAdapter {
             moneyTextView = view.findViewById(R.id.item_details_tv_money);
         }
     }
+
 }
