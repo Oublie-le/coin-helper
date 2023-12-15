@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.coinhelper.Bean.User;
 import com.example.coinhelper.Manage.UserManager;
@@ -34,6 +35,11 @@ public class RegisterActivity extends AppCompatActivity {
             public void onClick(View v) {
                 String password1 = textPassword.getText().toString();
                 String password2 = textPassword2.getText().toString();
+                String username = textUsername.getText().toString();
+                if("".equals(username)||"".equals(password1)||username==null||password1==null){
+                    Toast.makeText(RegisterActivity.this, "用户名和密码不能为空", Toast.LENGTH_SHORT).show();
+                    return;
+                }
                 if(password1.equals(password2)){
                     User user = new User (textUsername.getText().toString(),password2);
                     UserManager userManager = new UserManager(RegisterActivity.this);
@@ -43,14 +49,14 @@ public class RegisterActivity extends AppCompatActivity {
                          *
                          *可能账号密码为空
                          * */
-                        Snackbar.make(findViewById(android.R.id.content), "该用户已存在", Snackbar.LENGTH_LONG).show();
+                        Toast.makeText(RegisterActivity.this, "该用户已存在", Toast.LENGTH_LONG).show();
                     }else{
-                        Snackbar.make(findViewById(android.R.id.content), "注册成功", Snackbar.LENGTH_LONG).show();
+                        Toast.makeText(RegisterActivity.this, "注册成功", Toast.LENGTH_LONG).show();
                         startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
                         finish();
                     }
                 }else{
-                    Snackbar.make(findViewById(android.R.id.content), "两次密码不一致", Snackbar.LENGTH_LONG).show();
+                    Toast.makeText(RegisterActivity.this, "两次密码不一致", Toast.LENGTH_LONG).show();
                 }
             }
         });

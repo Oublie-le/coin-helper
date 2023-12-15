@@ -184,7 +184,7 @@ public class IncomeFragment extends Fragment implements View.OnClickListener{
                     }
                 }
                 float money = Float.parseFloat(moneyStr);
-                details.setMoney(-Math.round(money * 100.0) / 100.0);
+                details.setMoney(Math.round(money * 100.0) / 100.0);
                 // 获取记录的信息，插入到数据库中
                 saveAccountToDb();
                 DetailsManage detailsManage = new DetailsManage(requireContext());

@@ -59,7 +59,7 @@ public class LoginActivity extends AppCompatActivity {
                     startActivity(new Intent(LoginActivity.this, MainActivity.class));
                     finish();
                 } else {
-                    Snackbar.make(findViewById(android.R.id.content), "账号或密码错误", Snackbar.LENGTH_LONG).show();
+                    Toast.makeText(LoginActivity.this, "账号或密码错误", Toast.LENGTH_LONG).show();
                     Log.e(TAG, "账号或密码错误");
                 }
                 // 这里添加登录验证的逻辑代码

@@ -26,14 +26,17 @@
                 android:layout_alignParentRight="true"
                 android:padding="10dp"/>
         </RelativeLayout>
-        <ListView android:layout_width="match_parent" android:layout_height="match_parent"
+        <com.example.coinhelper.utils.SlideDeleteCancelListView
+            android:layout_width="match_parent" android:layout_height="match_parent"
             android:id="@+id/main_lv"
             android:layout_below="@id/main_top_layout"
             android:padding="11dp"
             android:divider="@null"
             android:dividerHeight="6dp"
             android:scrollbars="none"
-            android:background="@color/grey_f3f3f3"/>
+            android:background="@color/grey_f3f3f3">
+        </com.example.coinhelper.utils.SlideDeleteCancelListView>
+
         <ImageButton android:layout_width="50dp" android:layout_height="50dp"
             android:id="@+id/main_btn_edit"
             android:src="@mipmap/edit"

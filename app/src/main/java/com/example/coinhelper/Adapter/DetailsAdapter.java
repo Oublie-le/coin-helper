@@ -66,12 +66,11 @@ public class DetailsAdapter extends BaseAdapter {
         } else {
             viewHolder = (ViewHolder) convertView.getTag();
         }
-
         Details details = detailsList.get(position);
         viewHolder.otherTextView.setText(details.getOther());
         viewHolder.dateTextView.setText(details.getDate());
         viewHolder.operationTextView.setText(details.getOperation());
-        viewHolder.moneyTextView.setText(String.valueOf(details.getMoney()));
+        viewHolder.moneyTextView.setText("￥"+String.valueOf(details.getMoney()));
         viewHolder.iconImageView.setImageResource(details.getIcon());
         return convertView;
     }

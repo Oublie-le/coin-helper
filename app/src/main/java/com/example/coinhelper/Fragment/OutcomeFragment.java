@@ -1,5 +1,6 @@
 package com.example.coinhelper.Fragment;
 
+import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
@@ -59,7 +60,7 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
     private String mParam2;
     TextView typeTv , beizhu , timeTv;
     private Handler handler = new Handler();
-    private TextView liveTimeText;
+    private TextView liveTimeText,liveTimeText_hh_mm;
     KeyboardView keyboardView;
     EditText moneyEt;
     ImageView typeIv;
@@ -121,6 +122,7 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
         TypeAdapter typeAdapter = new TypeAdapter(requireContext(),typeList);
         TypeGridView.setAdapter(typeAdapter);
         liveTimeText = view.findViewById(R.id.frag_record_tv_time);
+        liveTimeText_hh_mm = view.findViewById(R.id.frag_record_tv_time_hhmm);
         updateTime();
         initView(view);
         getGridViewListener();
@@ -141,11 +143,16 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
 
     private void updateTime() {
         // 获取当前时间
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy年MM月dd日 HH:mm", Locale.getDefault());
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy年MM月dd日", Locale.getDefault());
+        SimpleDateFormat sdf1 = new SimpleDateFormat("HH:mm", Locale.getDefault());
         String currentTime = sdf.format(new Date());
+        String currentTime1 = sdf1.format(new Date());
+
         // 更新 TextView 显示的时间
         liveTimeText.setText(currentTime);
-        details.setDate((String) liveTimeText.getText());
+
+        liveTimeText_hh_mm.setText(currentTime1);
+        details.setDate(currentTime+" "+currentTime1);
     }
     @Override
     public void onDestroy() {
@@ -160,8 +167,10 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
         typeTv = view.findViewById(R.id.frag_record_tv_type);
         beizhu = view.findViewById(R.id.frag_record_tv_beizhu);
         timeTv = view.findViewById(R.id.frag_record_tv_time);
+        liveTimeText_hh_mm = view.findViewById(R.id.frag_record_tv_time_hhmm);
         beizhu.setOnClickListener(this);
         timeTv.setOnClickListener(this);
+        liveTimeText_hh_mm.setOnClickListener(this);
 
         if(paramBean) {
             typeIv.setImageResource(details.getIcon());
@@ -196,7 +205,7 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
                     }
                 }
                 float money = Float.parseFloat(moneyStr);
-                details.setMoney(Math.round(money * 100.0) / 100.0);
+                details.setMoney(-Math.round(money * 100.0) / 100.0);
                 // 获取记录的信息，插入到数据库中
                 saveAccountToDb();
                 DetailsManage detailsManage = new DetailsManage(requireContext());
@@ -224,14 +233,16 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
     public void onClick(View v) {
         int id = v.getId();
         if (id == R.id.frag_record_tv_time) {
-
-
             showTimeDialog();
         } else if (id == R.id.frag_record_tv_beizhu) {
             keyBoardUtils.hideKeyboard();
             showDialog();
+        }else if(id==R.id.frag_record_tv_time_hhmm){
+            //showTimeDialog_hhmm();
         }
     }
+
+
 
     private void showDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
@@ -269,6 +280,7 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
         dialog.show();
     }
 
+    @SuppressLint("ResourceType")
     private void showTimeDialog() {
         Calendar calendar = Calendar.getInstance();
         int year = calendar.get(Calendar.YEAR);
@@ -280,10 +292,26 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
                 month = month+1;
                 String str = year+"年"+month+"月"+day+"日";//把日期变成字符串格式显示出来
                 timeTv.setText(str);//文本框显示的内容设置成经过逻辑处理后的日期
-                details.setDate(str);
+                details.setDate(str+" "+liveTimeText_hh_mm.getText());
             }
         };
         new DatePickerDialog(requireContext(),3,onDateSetListener,year,month,dayOfMonth).show();
+    }
+    private void showTimeDialog_hhmm() {
+        Calendar calendar = Calendar.getInstance();
+        int hour = calendar.get(Calendar.HOUR_OF_DAY);
+        int minute = calendar.get(Calendar.MINUTE);
+
+        TimePickerDialog.OnTimeSetListener onTimeSetListener = new TimePickerDialog.OnTimeSetListener() {
+            @Override
+            public void onTimeSet(TimePicker timePicker, int hourOfDay, int minute) {
+                String timeStr = String.format(Locale.getDefault(), "%02d:%02d", hourOfDay, minute);
+                // 将选定的时间显示在文本框中，或者进行其他逻辑操作
+                liveTimeText_hh_mm.setText(timeStr);
+                details.setDate(timeTv.getText()+" "+timeStr);
+            }
+        };
+        new TimePickerDialog(requireContext(), onTimeSetListener, hour, minute, true).show();
     }
     /*获取GV的点击事件*/
     private void getGridViewListener() {

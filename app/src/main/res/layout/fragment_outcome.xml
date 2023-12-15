@@ -76,8 +76,13 @@
         android:layout_above="@id/frag_record_keyboard">
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:id="@+id/frag_record_tv_time"
-            android:text="2021年07月13日 13:57"
+            android:text="2021年07月13日"
             android:layout_alignParentRight="true"
+            android:padding="10dp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:id="@+id/frag_record_tv_time_hhmm"
+            android:text="13:57"
+            android:layout_centerHorizontal="true"
             android:padding="10dp"/>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
             android:id="@+id/frag_record_tv_beizhu"

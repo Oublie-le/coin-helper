@@ -137,7 +137,7 @@ public class SlideDeleteCancelListView extends ListView {
                 /*
                 * 判断是否是从右到左的滑动
                 * */
-                if ( xMove < xDown && Math.abs(dx) > touchSlop && Math.abs(dy) < touchSlop ){
+                if ( xMove > xDown && Math.abs(dx) > touchSlop && Math.abs(dy) < touchSlop ){
                     Log.e(TAG, "touchslop = " + touchSlop + " , dx = " + dx + " , dy = " + dy);
                     isSliding = true;
                 }
@@ -234,14 +234,14 @@ public class SlideDeleteCancelListView extends ListView {
     /**
      * 删除按钮监听接口
      */
-    interface DelButtonClickListener{
+    public interface DelButtonClickListener{
         void onDelClick(int position);
     }
 
     /**
      * 取消按钮监听接口
      */
-    interface CancelButtonClickListener{
+    public interface CancelButtonClickListener{
         void onCancelClick(int position);
     }
 }

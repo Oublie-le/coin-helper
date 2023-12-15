@@ -44,7 +44,7 @@ public class MainActivity extends AppCompatActivity {
 
         viewPager = findViewById(R.id.view_pager);
         bottomNavigationView = findViewById(R.id.main_bottom_nv);
-
+        viewPager.setEnabled(false); // 禁用滑动切换页面功能
         setupViewPager();
 
         // 当底部导航栏的选项被选择时，切换对应的 ViewPager 页面
