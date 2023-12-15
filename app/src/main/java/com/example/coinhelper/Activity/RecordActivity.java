@@ -71,8 +71,8 @@ public class RecordActivity extends AppCompatActivity {
                 outcomeFragment.setAccountBeanBean(details);
 //                outcomeFragment.setDirection(stringList.get(10));
             } else {
-//                incomeFragment.setAccountBeanBean(accountBean);
-//                incomeFragment.setDirection(stringList.get(10));
+                incomeFragment.setAccountBeanBean(details);
+                //incomeFragment.setDirection(stringList.get(10));
                 tabLayout.getTabAt(1).select();//默认选中第二个
                 viewPager.setCurrentItem(1);
             }

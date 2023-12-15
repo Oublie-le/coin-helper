@@ -196,7 +196,7 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
                     }
                 }
                 float money = Float.parseFloat(moneyStr);
-                details.setMoney(money);
+                details.setMoney(Math.round(money * 100.0) / 100.0);
                 // 获取记录的信息，插入到数据库中
                 saveAccountToDb();
                 DetailsManage detailsManage = new DetailsManage(requireContext());
