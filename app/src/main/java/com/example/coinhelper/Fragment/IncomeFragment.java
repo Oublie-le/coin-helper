@@ -2,6 +2,7 @@ package com.example.coinhelper.Fragment;
 
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
+import android.app.TimePickerDialog;
 import android.content.DialogInterface;
 import android.inputmethodservice.KeyboardView;
 import android.os.Bundle;
@@ -20,6 +21,7 @@ import android.widget.EditText;
 import android.widget.GridView;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.TimePicker;
 import android.widget.Toast;
 
 import com.example.coinhelper.Adapter.TypeAdapter;
@@ -212,13 +214,27 @@ public class IncomeFragment extends Fragment implements View.OnClickListener{
     public void onClick(View v) {
         int id = v.getId();
         if (id == R.id.frag_record_tv_time) {
-
-
             showTimeDialog();
         } else if (id == R.id.frag_record_tv_beizhu) {
             keyBoardUtils.hideKeyboard();
             showDialog();
         }
+    }
+    private void showTimeDialog_hhmm() {
+        Calendar calendar = Calendar.getInstance();
+        int hour = calendar.get(Calendar.HOUR_OF_DAY);
+        int minute = calendar.get(Calendar.MINUTE);
+
+        TimePickerDialog.OnTimeSetListener onTimeSetListener = new TimePickerDialog.OnTimeSetListener() {
+            @Override
+            public void onTimeSet(TimePicker timePicker, int hourOfDay, int minute) {
+                String timeStr = String.format(Locale.getDefault(), "%02d:%02d", hourOfDay, minute);
+                // 将选定的时间显示在文本框中，或者进行其他逻辑操作
+                liveTimeText_hh_mm.setText(timeStr);
+                details.setDate(timeTv.getText()+" "+timeStr);
+            }
+        };
+        new TimePickerDialog(requireContext(),3, onTimeSetListener, hour, minute, true).show();
     }
 
     private void showDialog() {

@@ -238,7 +238,7 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
             keyBoardUtils.hideKeyboard();
             showDialog();
         }else if(id==R.id.frag_record_tv_time_hhmm){
-            //showTimeDialog_hhmm();
+            showTimeDialog_hhmm();
         }
     }
 
@@ -311,7 +311,7 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
                 details.setDate(timeTv.getText()+" "+timeStr);
             }
         };
-        new TimePickerDialog(requireContext(), onTimeSetListener, hour, minute, true).show();
+        new TimePickerDialog(requireContext(),3, onTimeSetListener, hour, minute, true).show();
     }
     /*获取GV的点击事件*/
     private void getGridViewListener() {
