@@ -57,6 +57,7 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
 
     // TODO: Rename and change types of parameters
     private String mParam1;
+    private DetailsManage detailsManage;
     private String mParam2;
     TextView typeTv , beizhu , timeTv;
     private Handler handler = new Handler();
@@ -108,6 +109,7 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
                              Bundle savedInstanceState) {
 
         if(!paramBean) {
+            System.out.println("参数没有传过来");
             details = new Details();
             details.setOperation("其他");
             details.setUsername(MySesseion.USER.getUsername());
@@ -123,23 +125,17 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
         TypeGridView.setAdapter(typeAdapter);
         liveTimeText = view.findViewById(R.id.frag_record_tv_time);
         liveTimeText_hh_mm = view.findViewById(R.id.frag_record_tv_time_hhmm);
-        updateTime();
+        if(!paramBean){
+            updateTime();
+        }
+
         initView(view);
         getGridViewListener();
         loadDataToGridView();
         return view;
     }
     /*获取当前时间*/
-    private void startUpdatingTime() {
-        // 每隔一秒更新一次时间
-        handler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                updateTime();
-                handler.postDelayed(this, 1000); // 每秒更新一次
-            }
-        }, 1000); // 初始延迟 1 秒开始执行
-    }
+
 
     private void updateTime() {
         // 获取当前时间
@@ -173,12 +169,18 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
         liveTimeText_hh_mm.setOnClickListener(this);
 
         if(paramBean) {
+            System.out.println("参数传过来了");
             typeIv.setImageResource(details.getIcon());
             typeTv.setText(details.getOperation());
-            moneyEt.setText(details.getMoney()+"");
-            moneyEt.setSelection(String.valueOf(details.getMoney()).length());
+            moneyEt.setText(Math.abs(details.getMoney())+"");
+            moneyEt.setSelection(String.valueOf(Math.abs(details.getMoney())).length());
             beizhu.setText(details.getOther()==null?"":details.getOther());
-            timeTv.setText(details.getDate());
+            String text = details.getDate();
+            String[] parts = text.split(" "); // 使用空格作为分隔符
+            timeTv.setText(parts[0]);
+            liveTimeText_hh_mm.setText(parts[1]);
+
+
         }
 
         // 让自定义的键盘显示出来
@@ -206,17 +208,16 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
                 }
                 float money = Float.parseFloat(moneyStr);
                 details.setMoney(-Math.round(money * 100.0) / 100.0);
+                detailsManage = new DetailsManage(requireContext());
+                if(paramBean){
+                    detailsManage.updateDetails(details);
+                }else{
+                    saveAccountToDb();
+                }
                 // 获取记录的信息，插入到数据库中
-                saveAccountToDb();
-                DetailsManage detailsManage = new DetailsManage(requireContext());
                 List<Details> updatedDetailsList = detailsManage.getAllDetailsByUsername(MySesseion.USER.getUsername());
-
-//                DetailsAdapter detailsAdapter = sharedViewModel.getDetailsAdapter();
-//                detailsAdapter.updateDetailsList(updatedDetailsList);
-//                detailsAdapter.notifyDataSetChanged();
                 MySesseion.DETAILSADAPTER.updateDetailsList(updatedDetailsList);
                 MySesseion.DETAILSADAPTER.notifyDataSetChanged();
-
                 // 返回上一级
                 getActivity().finish();
             }
@@ -224,9 +225,9 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
     }
 
     private void saveAccountToDb() {
-        DetailsManage detailsManage = new DetailsManage(requireContext());
+        detailsManage = new DetailsManage(requireContext());
         detailsManage.addDetails(details);
-        System.out.println(details.toString());
+        //System.out.println(details.toString());
     }
 
     @Override
@@ -241,13 +242,9 @@ public class OutcomeFragment extends Fragment implements View.OnClickListener{
             showTimeDialog_hhmm();
         }
     }
-
-
-
     private void showDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
         builder.setTitle("输入备注");
-
         // 设置备注输入框
         final EditText input = new EditText(requireContext());
         input.setInputType(InputType.TYPE_CLASS_TEXT);

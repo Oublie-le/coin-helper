@@ -1,6 +1,12 @@
 package com.example.coinhelper.Bean;
 
-public class Details {
+import android.os.Parcel;
+import android.os.Parcelable;
+
+import androidx.annotation.NonNull;
+
+public class Details implements Parcelable {
+    private long id;
     private String username;
     private String date;
     private String operation;
@@ -20,7 +26,31 @@ public class Details {
     public Details(){
 
     }
+
+    protected Details(Parcel in) {
+        id = in.readLong();
+        username = in.readString();
+        date = in.readString();
+        operation = in.readString();
+        money = in.readDouble();
+        icon = in.readInt();
+        other = in.readString();
+    }
+
+    public static final Creator<Details> CREATOR = new Creator<Details>() {
+        @Override
+        public Details createFromParcel(Parcel in) {
+            return new Details(in);
+        }
+
+        @Override
+        public Details[] newArray(int size) {
+            return new Details[size];
+        }
+    };
+
     // toString() 方法
+    @NonNull
     @Override
     public String toString() {
         return "Details{" +
@@ -80,6 +110,30 @@ public class Details {
 
     public void setOther(String other) {
         this.other = other;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(@NonNull Parcel dest, int flags) {
+        dest.writeLong(id);
+        dest.writeString(username);
+        dest.writeString(date);
+        dest.writeString(operation);
+        dest.writeDouble(money);
+        dest.writeInt(icon);
+        dest.writeString(other);
     }
 }
 

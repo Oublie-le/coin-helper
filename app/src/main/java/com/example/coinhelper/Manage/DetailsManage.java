@@ -66,7 +66,6 @@ public class DetailsManage {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         String selection = DetailsDBHelper.COLUMN_USERNAME + "=?";
         String[] selectionArgs = { username };
-
         Cursor cursor = db.query(
                 DetailsDBHelper.TABLE_DETAILS,
                 null,
@@ -76,12 +75,12 @@ public class DetailsManage {
                 null,
                 DetailsDBHelper.COLUMN_DATE + " DESC" // 按时间列递减排序
         );
-
         if (cursor != null && cursor.moveToFirst()) {
             do {
                 Details details = new Details();
                 // 从数据库中提取用户信息，并创建Details对象
                 details.setUsername(cursor.getString(cursor.getColumnIndex(DetailsDBHelper.COLUMN_USERNAME)));
+                details.setId(cursor.getInt(cursor.getColumnIndex(DetailsDBHelper.COLUMN_ID)));
                 details.setIcon(cursor.getInt(cursor.getColumnIndex(DetailsDBHelper.COLUMN_ICON)));
                 details.setDate(cursor.getString(cursor.getColumnIndex(DetailsDBHelper.COLUMN_DATE)));
                 details.setMoney(cursor.getDouble(cursor.getColumnIndex(DetailsDBHelper.COLUMN_MONEY)));
@@ -94,6 +93,32 @@ public class DetailsManage {
         }
         db.close();
         return detailsList;
+    }
+
+    public long deleteItemFromAccounttbById(long clickId) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        int i = db.delete(DetailsDBHelper.TABLE_DETAILS , DetailsDBHelper.COLUMN_ID+"=?" , new String[]{clickId+""});
+        return i;
+    }
+    public long updateDetails(Details details) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+
+        ContentValues values = new ContentValues();
+        values.put(DetailsDBHelper.COLUMN_USERNAME, details.getUsername());
+        values.put(DetailsDBHelper.COLUMN_DATE, details.getDate());
+        values.put(DetailsDBHelper.COLUMN_OPERATION, details.getOperation());
+        values.put(DetailsDBHelper.COLUMN_MONEY, details.getMoney());
+        values.put(DetailsDBHelper.COLUMN_ICON, details.getIcon());
+        values.put(DetailsDBHelper.COLUMN_OTHER, details.getOther());
+
+        String selection = DetailsDBHelper.COLUMN_ID + "=?";
+        String[] selectionArgs = { String.valueOf(details.getId()) };
+
+        long numRowsUpdated = db.update(DetailsDBHelper.TABLE_DETAILS, values, selection, selectionArgs);
+
+        db.close();
+
+        return numRowsUpdated;
     }
 
 }

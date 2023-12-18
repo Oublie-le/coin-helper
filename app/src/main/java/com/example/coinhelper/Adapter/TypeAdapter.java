@@ -75,7 +75,7 @@ public class TypeAdapter extends BaseAdapter {
         imageView.setImageResource(currentType.getsImageId());
 
         // 输出当前 Type 对象的信息（可选）
-        System.out.println(currentType.toString());
+//        System.out.println(currentType.toString());
         if(selectPos == position){
             imageView.setImageResource(currentType.getsImageId());
         }else{

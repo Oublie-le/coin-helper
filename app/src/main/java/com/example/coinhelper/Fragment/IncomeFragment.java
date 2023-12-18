@@ -1,5 +1,6 @@
 package com.example.coinhelper.Fragment;
 
+import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
@@ -59,7 +60,7 @@ public class IncomeFragment extends Fragment implements View.OnClickListener{
 
     TextView typeTv , beizhu , timeTv;
     private Handler handler = new Handler();
-    private TextView liveTimeText;
+    private TextView liveTimeText,liveTimeText_hh_mm;
     KeyboardView keyboardView;
     EditText moneyEt;
     ImageView typeIv;
@@ -110,7 +111,7 @@ public class IncomeFragment extends Fragment implements View.OnClickListener{
             details = new Details();
             details.setOperation("其他");
             details.setUsername(MySesseion.USER.getUsername());
-            details.setIcon(R.mipmap.ic_qita_fs);
+            details.setIcon(R.mipmap.in_qt_fs);
             details.setOther("");
         }
         // Inflate the layout for this fragment
@@ -121,7 +122,10 @@ public class IncomeFragment extends Fragment implements View.OnClickListener{
         TypeAdapter typeAdapter = new TypeAdapter(requireContext(),typeList);
         TypeGridView.setAdapter(typeAdapter);
         liveTimeText = view.findViewById(R.id.frag_record_tv_time);
-        updateTime();
+        liveTimeText_hh_mm = view.findViewById(R.id.frag_record_tv_time_hhmm);
+        if(!paramBean){
+            updateTime();
+        }
         initView(view);
         getGridViewListener();
         loadDataToGridView();
@@ -131,11 +135,16 @@ public class IncomeFragment extends Fragment implements View.OnClickListener{
 
     private void updateTime() {
         // 获取当前时间
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy年MM月dd日 HH:mm", Locale.getDefault());
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy年MM月dd日", Locale.getDefault());
+        SimpleDateFormat sdf1 = new SimpleDateFormat("HH:mm", Locale.getDefault());
         String currentTime = sdf.format(new Date());
+        String currentTime1 = sdf1.format(new Date());
+
         // 更新 TextView 显示的时间
         liveTimeText.setText(currentTime);
-        details.setDate((String) liveTimeText.getText());
+
+        liveTimeText_hh_mm.setText(currentTime1);
+        details.setDate(currentTime+" "+currentTime1);
     }
     @Override
     public void onDestroy() {
@@ -150,16 +159,20 @@ public class IncomeFragment extends Fragment implements View.OnClickListener{
         typeTv = view.findViewById(R.id.frag_record_tv_type);
         beizhu = view.findViewById(R.id.frag_record_tv_beizhu);
         timeTv = view.findViewById(R.id.frag_record_tv_time);
+        liveTimeText_hh_mm = view.findViewById(R.id.frag_record_tv_time_hhmm);
         beizhu.setOnClickListener(this);
         timeTv.setOnClickListener(this);
-
+        liveTimeText_hh_mm.setOnClickListener(this);
         if(paramBean) {
             typeIv.setImageResource(details.getIcon());
             typeTv.setText(details.getOperation());
             moneyEt.setText(details.getMoney()+"");
             moneyEt.setSelection(String.valueOf(details.getMoney()).length());
             beizhu.setText(details.getOther()==null?"":details.getOther());
-            timeTv.setText(details.getDate());
+            String text = details.getDate();
+            String[] parts = text.split(" "); // 使用空格作为分隔符
+            timeTv.setText(parts[0]);
+            liveTimeText_hh_mm.setText(parts[1]);
         }
 
         // 让自定义的键盘显示出来
@@ -188,13 +201,13 @@ public class IncomeFragment extends Fragment implements View.OnClickListener{
                 float money = Float.parseFloat(moneyStr);
                 details.setMoney(Math.round(money * 100.0) / 100.0);
                 // 获取记录的信息，插入到数据库中
-                saveAccountToDb();
                 DetailsManage detailsManage = new DetailsManage(requireContext());
+                if(paramBean){
+                    detailsManage.updateDetails(details);
+                }else{
+                    saveAccountToDb();
+                }
                 List<Details> updatedDetailsList = detailsManage.getAllDetailsByUsername(MySesseion.USER.getUsername());
-
-//                DetailsAdapter detailsAdapter = sharedViewModel.getDetailsAdapter();
-//                detailsAdapter.updateDetailsList(updatedDetailsList);
-//                detailsAdapter.notifyDataSetChanged();
                 MySesseion.DETAILSADAPTER.updateDetailsList(updatedDetailsList);
                 MySesseion.DETAILSADAPTER.notifyDataSetChanged();
 
@@ -207,7 +220,7 @@ public class IncomeFragment extends Fragment implements View.OnClickListener{
     private void saveAccountToDb() {
         DetailsManage detailsManage = new DetailsManage(requireContext());
         detailsManage.addDetails(details);
-        System.out.println(details.toString());
+//        System.out.println(details.toString());
     }
 
     @Override
@@ -218,6 +231,8 @@ public class IncomeFragment extends Fragment implements View.OnClickListener{
         } else if (id == R.id.frag_record_tv_beizhu) {
             keyBoardUtils.hideKeyboard();
             showDialog();
+        } else if(id==R.id.frag_record_tv_time_hhmm){
+            showTimeDialog_hhmm();
         }
     }
     private void showTimeDialog_hhmm() {
@@ -273,6 +288,7 @@ public class IncomeFragment extends Fragment implements View.OnClickListener{
         dialog.show();
     }
 
+    @SuppressLint("ResourceType")
     private void showTimeDialog() {
         Calendar calendar = Calendar.getInstance();
         int year = calendar.get(Calendar.YEAR);
@@ -284,7 +300,7 @@ public class IncomeFragment extends Fragment implements View.OnClickListener{
                 month = month+1;
                 String str = year+"年"+month+"月"+day+"日";//把日期变成字符串格式显示出来
                 timeTv.setText(str);//文本框显示的内容设置成经过逻辑处理后的日期
-                details.setDate(str);
+                details.setDate(str+" "+liveTimeText_hh_mm.getText());
             }
         };
         new DatePickerDialog(requireContext(),3,onDateSetListener,year,month,dayOfMonth).show();

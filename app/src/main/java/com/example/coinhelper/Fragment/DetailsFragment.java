@@ -1,17 +1,22 @@
 package com.example.coinhelper.Fragment;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import android.se.omapi.Session;
+import android.util.TimeUtils;
+import android.view.ContextMenu;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AbsListView;
@@ -32,6 +37,7 @@ import com.example.coinhelper.R;
 import com.example.coinhelper.utils.MySesseion;
 import com.example.coinhelper.utils.MySharedViewModel;
 import com.example.coinhelper.utils.SlideDeleteCancelListView;
+import com.example.coinhelper.utils.TimeUtility;
 
 import java.text.DecimalFormat;
 import java.text.ParseException;
@@ -43,13 +49,14 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 /**
  * A simple {@link Fragment} subclass.
  * Use the {@link DetailsFragment#newInstance} factory method to
  * create an instance of this fragment.
  */
-public class DetailsFragment extends Fragment implements View.OnClickListener{
+public class DetailsFragment extends Fragment implements View.OnClickListener {
 
 
     // TODO: Rename parameter arguments, choose names that match
@@ -62,6 +69,7 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
     private String mParam2;
     private DetailsAdapter detailsAdapter;
     private SlideDeleteCancelListView mListView = null;
+    private DetailsManage detailsManage;
 
     ListView todayLv;
     // 声明数据源
@@ -122,6 +130,7 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
         return view;
 //        return inflater.inflate(R.layout.fragment_details, container, false);
     }
+
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -129,7 +138,8 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
         initView(view);
         initTime();
         addLVHeaderView();
-        setLVLongClickListener();
+        //setLVLongClickListener();
+        update_top();
 //        setSlideDeleteListener(view);
         // 其他相关的设置监听器的操作
 
@@ -146,15 +156,64 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
         //setLVLongClickListener();
         registerForContextMenu(todayLv);
         setScrollListener();
-        DetailsManage detailsManage = new DetailsManage(requireContext());
-         detailsList = detailsManage.getAllDetailsByUsername(MySesseion.USER.getUsername());
-         detailsAdapter = new DetailsAdapter(requireContext(),detailsList);
-        // 假设您有一个名为 detailsAdapter 的适配器对象
+        detailsManage = new DetailsManage(requireContext());
+        detailsList = detailsManage.getAllDetailsByUsername(MySesseion.USER.getUsername());
+        detailsAdapter = new DetailsAdapter(requireContext(), detailsList);
         ListView listViewDetailView = view.findViewById(R.id.main_lv);
         listViewDetailView.setAdapter(detailsAdapter);
         MySesseion.DETAILSADAPTER = detailsAdapter;
 
+
     }
+    @Override
+    public void onResume() {
+        super.onResume();
+        System.out.println("更新UI");
+        // 在这里执行与用户交互相关的操作，例如更新UI等
+        update_top();
+    }
+    private void update_top() {
+
+
+        double sum_in = 0, sum_out = 0, todaySumIn = 0, todaySumOut = 0;
+        detailsList = detailsManage.getAllDetailsByUsername(MySesseion.USER.getUsername());
+        for (Details details : detailsList) {
+            System.out.println("零钱："+details.getDate());
+            if (TimeUtility.isInCurrentMonth(details.getDate())) {
+                System.out.println("零钱："+details.getMoney());
+                if (details.getMoney() < 0) {
+                    sum_out += details.getMoney();
+                } else {
+                    sum_in += details.getMoney();
+                }
+            }
+            if (TimeUtility.isToday(details.getDate())) {
+                System.out.println("零钱："+details.getMoney());
+                if (details.getMoney() < 0) {
+                    todaySumOut += details.getMoney();
+                } else {
+                    todaySumIn += details.getMoney();
+                }
+            }
+        }
+        YearMonth yearMonth = YearMonth.now();
+        int daysInMonth = yearMonth.lengthOfMonth();
+        double avgDailyExpenditure = sum_out / daysInMonth;
+
+        DecimalFormat decimalFormat = new DecimalFormat("#.##");
+        String formattedSumIn = decimalFormat.format(sum_in);
+        String formattedSumOut = decimalFormat.format(sum_out);
+        String formattedAvgDailyExpenditure = decimalFormat.format(avgDailyExpenditure);
+        String formattedTodaySumIn = decimalFormat.format(todaySumIn);
+        String formattedTodaySumOut = decimalFormat.format(todaySumOut);
+        //System.out.println(detailsList.size());
+        topOutTv.setText("￥" + formattedSumOut);
+        topInTv.setText("￥" + formattedSumIn);
+        topbudgetTv.setText("￥" + formattedAvgDailyExpenditure);
+        topConTv.setText("今日支出￥" + formattedTodaySumOut + " 今日收入￥" + formattedTodaySumIn);
+        //System.out.println("￥" + formattedSumOut+"\n￥" + formattedSumIn+"\n￥" + formattedAvgDailyExpenditure+"\n今日支出￥" + formattedTodaySumOut + " 今日收入￥" + formattedTodaySumIn);
+    }
+
     private void addLVHeaderView() {
         // 将布局转换成view 对象
         headerView = getLayoutInflater().inflate(R.layout.item_main_top, null);
@@ -168,51 +227,7 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
 
         topbudgetTv.setOnClickListener(this);
         headerView.setOnClickListener(this);
-        {
 
-            double sum_in = 0, sum_out = 0, todaySumIn = 0, todaySumOut = 0;
-
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日 HH:mm");
-            for (Details details:detailsList){
-                String timeStr = details.getDate();
-                LocalDate time = LocalDate.parse(timeStr, formatter); // 转换为LocalDate对象
-
-                LocalDate currentDate = LocalDate.now();
-                if (time.getMonth() == currentDate.getMonth() && time.getYear() == currentDate.getYear()) {
-                  if(details.getMoney()<0){
-                      sum_out+=details.getMoney();
-                  }else{
-                      sum_in+=details.getMoney();
-                  }
-                }
-                if (time.isEqual(currentDate)) {
-                    if(details.getMoney()<0){
-                        todaySumOut+=details.getMoney();
-                    }else{
-                        todaySumIn+=details.getMoney();
-                    }
-                }
-            }
-            YearMonth yearMonth = YearMonth.now();
-            int daysInMonth = yearMonth.lengthOfMonth();
-            double avgDailyExpenditure = sum_out / daysInMonth;
-
-            DecimalFormat decimalFormat = new DecimalFormat("#.##");
-            String formattedSumIn = decimalFormat.format(sum_in);
-            String formattedSumOut = decimalFormat.format(sum_out);
-            String formattedAvgDailyExpenditure = decimalFormat.format(avgDailyExpenditure);
-            String formattedTodaySumIn = decimalFormat.format(todaySumIn);
-            String formattedTodaySumOut = decimalFormat.format(todaySumOut);
-
-            topOutTv.setText("￥" + formattedSumOut);
-            topInTv.setText("￥" + formattedSumIn);
-            topbudgetTv.setText("￥" + formattedAvgDailyExpenditure);
-
-// 今天的收入和支出
-            topConTv.setText("今日支出￥" + formattedTodaySumOut+" 今日收入￥" + formattedTodaySumIn);
-
-
-        }
 
 //        topShowIv.setOnClickListener(this);
     }
@@ -247,12 +262,14 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
             }
         });
     }
+
     private void initTime() {
         Calendar calendar = Calendar.getInstance();
         year = calendar.get(Calendar.YEAR);
         month = calendar.get(Calendar.MONTH) + 1;
         day = calendar.get(Calendar.DAY_OF_MONTH);
     }
+
     @Override
     public void onClick(@NonNull View v) {
         Intent intent = null;
@@ -280,8 +297,35 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
         if (v == headerView) {
             // 头布局被点击了
 //            intent = new Intent(this, MonthOrYearCharActivity.class);
-  //          startActivity(intent);
+            //          startActivity(intent);
         }
+    }
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v,
+                                    ContextMenu.ContextMenuInfo menuInfo) {
+        super.onCreateContextMenu(menu, v, menuInfo);
+        menu.add(0, MENU_UPDATE, 0, "修改记录");
+        menu.add(0, MENU_DELETE, 0, "删除记录");
+    }
+    public boolean onContextItemSelected(MenuItem item) {
+        //获取上下文菜单适配器
+        AdapterView.AdapterContextMenuInfo cmi=(AdapterView.AdapterContextMenuInfo)item.getMenuInfo();
+        //获取被选择的菜单位置
+        int posMenu=cmi.position;
+        //将菜单项与列表视图的条目相关联
+        Details bean=(Details) detailsAdapter.getItem(posMenu-1);
+        switch(item.getItemId()){
+            case 0://执行该菜单条目的业务逻辑
+                Intent intent = new Intent();
+                intent.setClass(requireContext(), RecordActivity.class);
+                intent.putExtra("ListString", bean);
+                this.startActivity(intent);
+                break;
+            case 1:
+                showDeleteItemDialog(bean);
+                break;
+        }
+        return super.onContextItemSelected(item);
     }
     private void setLVLongClickListener() {
         todayLv.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
@@ -291,14 +335,35 @@ public class DetailsFragment extends Fragment implements View.OnClickListener{
                     return false;
                 }
                 // 注意，position是从1开始的，而集合是从0开始的
-                int pos = position - 1;
+                System.out.println(detailsList.size());
+                int pos = position -1;
                 Details clickBean = detailsList.get(pos); // 获取点击的位置
                 // 弹出提示用户是否删除的对话框
-                //showDeleteItemDialog(clickBean);
+                showDeleteItemDialog(clickBean);
                 System.out.println(clickBean.toString());
                 return false;
             }
         });
+    }
+    private void showDeleteItemDialog(final Details clickBean) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
+        builder.setTitle("提示信息").setMessage("您确定要删除该记录吗")
+                .setNegativeButton("取消" , null)
+                .setPositiveButton("确定", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        long click_id = clickBean.getId();
+                        detailsManage.deleteItemFromAccounttbById(click_id);
+                        // 执行删除操作
+                        detailsList = detailsManage.getAllDetailsByUsername(MySesseion.USER.getUsername());
+                        System.out.println(click_id+clickBean.toString());
+                        System.out.println("元素个数"+detailsList.size());
+                        detailsAdapter.updateDetailsList(detailsList);
+                        detailsAdapter.notifyDataSetChanged(); // 提示适配器更新数据
+                        update_top(); // 改变头布局TextView显示的内容
+                    }
+                });
+        builder.create().show();
     }
 //    public void setSlideDeleteListener(View view){
 //        mListView = (SlideDeleteCancelListView) view.findViewById(R.id.main_lv);

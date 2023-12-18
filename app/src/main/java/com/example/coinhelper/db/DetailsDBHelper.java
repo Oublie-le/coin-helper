@@ -11,12 +11,14 @@ public class DetailsDBHelper extends SQLiteOpenHelper {
 
     public static final String TABLE_DETAILS = "details_table";
     public static final String COLUMN_USERNAME = "username";
+    public static final String COLUMN_ID = "id";
     public static final String COLUMN_DATE = "date";
     public static final String COLUMN_OPERATION = "operation";
     public static final String COLUMN_MONEY = "money";
     public static final String COLUMN_ICON = "icon";
     public static final String COLUMN_OTHER = "other";
     public static final String CREATE_DETAILS_TABLE = "CREATE TABLE " + TABLE_DETAILS + "("
+            + COLUMN_ID + " integer primary key autoincrement ,"
             + COLUMN_USERNAME + " TEXT,"
             + COLUMN_DATE + " TEXT,"
             + COLUMN_OPERATION + " TEXT,"
