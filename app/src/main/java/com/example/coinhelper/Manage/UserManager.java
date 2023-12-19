@@ -107,7 +107,7 @@ public class UserManager {
         String[] projection = {
                 UserDBHelper.COLUMN_USERNAME,
                 UserDBHelper.COLUMN_PASSWORD,
-
+                UserDBHelper.COLUMN_REGISTRATION_TIME,
         };
 
         // 查询条件：WHERE username = ? AND password = ?
@@ -136,7 +136,7 @@ public class UserManager {
 //            loggedInUser.setName(cursor.getString(cursor.getColumnIndex(UserDBHelper.COLUMN_NAME)));
 //            loggedInUser.setIcon(cursor.getString(cursor.getColumnIndex(UserDBHelper.COLUMN_ICON)));
 //            loggedInUser.setGender(cursor.getString(cursor.getColumnIndex(UserDBHelper.COLUMN_GENDER)));
-//            loggedInUser.setRegistrationTime(cursor.getString(cursor.getColumnIndex(UserDBHelper.COLUMN_REGISTRATION_TIME)));
+            loggedInUser.setRegistrationTime(cursor.getString(cursor.getColumnIndex(UserDBHelper.COLUMN_REGISTRATION_TIME)));
 //            loggedInUser.setSignature(cursor.getString(cursor.getColumnIndex(UserDBHelper.COLUMN_SIGNATURE)));
         }
         // 关闭游标和数据库连接

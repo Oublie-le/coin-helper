@@ -41,6 +41,7 @@ public class UserDBHelper extends SQLiteOpenHelper {
         // 创建用户表
         db.execSQL(CREATE_TABLE_USERS);
         db.execSQL(DetailsDBHelper.CREATE_DETAILS_TABLE);
+        db.execSQL(NoteDBHelper.SQL_CREATE_TABLE);
     }
 
     @Override

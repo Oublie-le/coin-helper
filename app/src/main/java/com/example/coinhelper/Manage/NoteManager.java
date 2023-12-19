@@ -18,6 +18,7 @@ public class NoteManager {
 
     public NoteManager(Context context) {
         dbHelper = new NoteDBHelper(context);
+        database = dbHelper.getWritableDatabase();
     }
 
     public void open() {
@@ -112,7 +113,6 @@ public class NoteManager {
             note.setTitle(cursor.getString(cursor.getColumnIndex(NoteDBHelper.COLUMN_TITLE)));
             note.setBody(cursor.getString(cursor.getColumnIndex(NoteDBHelper.COLUMN_BODY)));
             note.setDate(cursor.getString(cursor.getColumnIndex(NoteDBHelper.COLUMN_DATE)));
-
             cursor.close();
         }
 

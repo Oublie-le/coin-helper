@@ -59,8 +59,11 @@ public class LoginActivity extends AppCompatActivity {
                     Log.e(TAG, "登录成功");
                     MySesseion.USER.setUsername(username);
                     MySesseion.USER.setPassword(password);
-                    MySesseion.USER.setRegistrationTime(str);
-                    userManager.updateUser(MySesseion.USER);
+                    MySesseion.USER.setRegistrationTime(loggedInUser.getRegistrationTime());
+
+                    loggedInUser.setRegistrationTime(str);
+                    userManager.updateUser(loggedInUser);
+                    System.out.println(MySesseion.USER.toString());
                     startActivity(new Intent(LoginActivity.this, MainActivity.class));
                     finish();
                 } else {

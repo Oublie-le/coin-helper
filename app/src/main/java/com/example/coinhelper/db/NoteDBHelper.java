@@ -5,17 +5,17 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 public class NoteDBHelper extends SQLiteOpenHelper {
-    private static final String DATABASE_NAME = "notes.db";
+    private static final String DATABASE_NAME = UserDBHelper.DATABASE_NAME;
     private static final int DATABASE_VERSION = 1;
 
-    public static final String TABLE_NAME = "notes";
+    public static final String TABLE_NAME = "notes_table";
     public static final String COLUMN_ID = "id";
     public static final String COLUMN_USERNAME = "username";
     public static final String COLUMN_TITLE = "title";
     public static final String COLUMN_BODY = "body";
     public static final String COLUMN_DATE = "date";
 
-    private static final String SQL_CREATE_TABLE =
+    public static final String SQL_CREATE_TABLE =
             "CREATE TABLE " + TABLE_NAME + " (" +
                     COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT," +
                     COLUMN_USERNAME + " TEXT," +

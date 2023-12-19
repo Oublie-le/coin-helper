@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- item_note.xml -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="@drawable/rounded_background"
+        tools:ignore="MissingConstraints">
+
+        <!-- 标题 -->
+        <TextView
+            android:id="@+id/text_view_title"
+            android:text="标题"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <!-- 文本的第一句话 -->
+        <TextView
+            android:id="@+id/text_view_first_sentence"
+            android:text="这是文本第一句话....."
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- 时间 -->
+        <!-- 将背景应用到 TextView -->
+        <TextView
+            android:id="@+id/text_view_time"
+            android:text="2022年10月30日"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="10sp"
+            android:textColor="@color/grey"
+            android:background="@drawable/rounded_corner_background" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

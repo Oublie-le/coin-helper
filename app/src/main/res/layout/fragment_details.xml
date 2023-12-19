@@ -5,8 +5,7 @@
     android:layout_height="match_parent"
     tools:context=".Fragment.DetailsFragment">
     <RelativeLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent"
+        android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/grey_f3f3f3"
         tools:ignore="Orientation">
@@ -26,7 +25,7 @@
                 android:layout_alignParentRight="true"
                 android:padding="10dp"/>
         </RelativeLayout>
-        <com.example.coinhelper.utils.SlideDeleteCancelListView
+        <ListView
             android:layout_width="match_parent" android:layout_height="match_parent"
             android:id="@+id/main_lv"
             android:layout_below="@id/main_top_layout"
@@ -35,15 +34,20 @@
             android:dividerHeight="6dp"
             android:scrollbars="none"
             android:background="@color/grey_f3f3f3">
-        </com.example.coinhelper.utils.SlideDeleteCancelListView>
+        </ListView>
 
-        <ImageButton android:layout_width="50dp" android:layout_height="50dp"
+        <ImageButton
             android:id="@+id/main_btn_edit"
-            android:src="@mipmap/edit"
-            android:layout_alignParentBottom="true"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
             android:layout_alignParentRight="true"
-            android:layout_margin="20dp"
-            android:background="@drawable/main_morebtn_bg"/>
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/main_morebtn_bg"
+            android:src="@mipmap/edit" />
 <!--        <Button android:layout_width="100dp" android:layout_height="50dp"-->
 <!--            android:id="@+id/main_btn_edit"-->
 <!--            android:background="@drawable/main_recordbtn_bg"-->

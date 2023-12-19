@@ -36,7 +36,7 @@ import com.example.coinhelper.Manage.DetailsManage;
 import com.example.coinhelper.R;
 import com.example.coinhelper.utils.MySesseion;
 import com.example.coinhelper.utils.MySharedViewModel;
-import com.example.coinhelper.utils.SlideDeleteCancelListView;
+
 import com.example.coinhelper.utils.TimeUtility;
 
 import java.text.DecimalFormat;
@@ -68,7 +68,7 @@ public class DetailsFragment extends Fragment implements View.OnClickListener {
     private String mParam1;
     private String mParam2;
     private DetailsAdapter detailsAdapter;
-    private SlideDeleteCancelListView mListView = null;
+
     private DetailsManage detailsManage;
 
     ListView todayLv;
@@ -365,32 +365,5 @@ public class DetailsFragment extends Fragment implements View.OnClickListener {
                 });
         builder.create().show();
     }
-//    public void setSlideDeleteListener(View view){
-//        mListView = (SlideDeleteCancelListView) view.findViewById(R.id.main_lv);
-//        mListView.setDelButtonClickListener(new SlideDeleteCancelListView.DelButtonClickListener() {
-//            @Override
-//            public void onDelClick(int position) {
-//                Toast.makeText(requireContext(), "删除：" + position + " : " + detailsAdapter.getItem(position), Toast.LENGTH_SHORT).show();
-//                //从列表中移除当前项
-//                detailsAdapter.remove(detailsAdapter.getItem(position));
-//            }
-//        });
-//        //设置列表项Item的取消按钮点击监听事件
-//        mListView.setCancelButtonClickListener(new SlideDeleteCancelListView.CancelButtonClickListener() {
-//            @Override
-//            public void onCancelClick(int position) {
-//                Toast.makeText(requireContext(), "取消关注：" + position + " : " + detailsAdapter.getItem(position), Toast.LENGTH_SHORT).show();
-//            }
-//        });
-//        //设置列表项Item点击监听事件
-//        mListView.setOnItemClickListener(new AdapterView.OnItemClickListener()
-//        {
-//            @Override
-//            public void onItemClick(AdapterView<?> parent, View view, int position, long id)
-//            {
-//                Toast.makeText(requireContext(), "您点击的是第 " + position + " 项: " + detailsAdapter.getItem(position), Toast.LENGTH_SHORT).show();
-//            }
-//        });
-//
-//    }
+
 }
