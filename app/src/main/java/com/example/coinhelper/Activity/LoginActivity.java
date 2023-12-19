@@ -10,6 +10,7 @@ import com.example.coinhelper.Bean.User;
 import com.example.coinhelper.Manage.UserManager;
 import com.example.coinhelper.R;
 import com.example.coinhelper.utils.MySesseion;
+import com.example.coinhelper.utils.TimeUtility;
 import com.google.android.material.snackbar.Snackbar;
 
 import android.content.Intent;
@@ -54,8 +55,12 @@ public class LoginActivity extends AppCompatActivity {
                 UserManager userManager = new UserManager(LoginActivity.this); // 假设 UserManager 在当前活动中可用
                 User loggedInUser = userManager.login(user);
                 if (loggedInUser != null) {
+                    String str = TimeUtility.getCurrentLocalTime();
                     Log.e(TAG, "登录成功");
                     MySesseion.USER.setUsername(username);
+                    MySesseion.USER.setPassword(password);
+                    MySesseion.USER.setRegistrationTime(str);
+                    userManager.updateUser(MySesseion.USER);
                     startActivity(new Intent(LoginActivity.this, MainActivity.class));
                     finish();
                 } else {

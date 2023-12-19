@@ -149,7 +149,6 @@ public class DetailsFragment extends Fragment implements View.OnClickListener {
 
         todayLv = view.findViewById(R.id.main_lv);
         btn_edit = view.findViewById(R.id.main_btn_edit);
-
         searchIv = view.findViewById(R.id.main_iv_search);
         btn_edit.setOnClickListener(this);
         searchIv.setOnClickListener(this);
@@ -169,6 +168,7 @@ public class DetailsFragment extends Fragment implements View.OnClickListener {
     public void onResume() {
         super.onResume();
         System.out.println("更新UI");
+        detailsList = detailsManage.getAllDetailsByUsername(MySesseion.USER.getUsername());
         // 在这里执行与用户交互相关的操作，例如更新UI等
         update_top();
     }

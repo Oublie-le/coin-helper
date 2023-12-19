@@ -77,8 +77,13 @@ public class UserManager {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         ContentValues values = new ContentValues();
         // 更新用户信息
-        values.put(UserDBHelper.COLUMN_PASSWORD, user.getPassword());
-        // 更新其他用户信息...
+//        values.put(UserDBHelper.COLUMN_PASSWORD, user.getPassword());
+//        values.put(UserDBHelper.COLUMN_NAME, user.getName());
+//        values.put(UserDBHelper.COLUMN_ICON, user.getIcon());
+//        values.put(UserDBHelper.COLUMN_GENDER, user.getGender());
+//        values.put(UserDBHelper.COLUMN_MONEY, user.getMoney());
+//        values.put(UserDBHelper.COLUMN_SIGNATURE, user.getSignature());
+        values.put(UserDBHelper.COLUMN_REGISTRATION_TIME, user.getRegistrationTime());
 
         int rowsAffected = db.update(UserDBHelper.TABLE_NAME, values, UserDBHelper.COLUMN_USERNAME + " = ?",
                 new String[]{user.getUsername()});

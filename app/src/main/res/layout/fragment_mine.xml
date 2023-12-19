@@ -37,27 +37,27 @@
                 android:layout_height="match_parent"
                 android:gravity="center_vertical">
                 <TextView
-                    android:id="@+id/account"
+                    android:id="@+id/mine_username"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/MyText2"
-                    android:text="账号:"
+                    android:text="用户名:"
                     />
 
                 <TextView
                     android:id="@+id/lastLoginTime"
                     style="@style/MyText2"
-                    android:layout_below="@+id/account"
+                    android:layout_below="@+id/mine_username"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="上次登录:" />
 
                 <TextView
-                    android:id="@+id/setting_tv_account"
+                    android:id="@+id/mine_tv_username"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingLeft="10dp"
-                    android:layout_toRightOf="@+id/account"
+                    android:layout_toRightOf="@+id/mine_username"
                     style="@style/MyText2"
                     android:text="账号"
                     />
@@ -72,7 +72,7 @@
                     android:layout_height="wrap_content"
                     android:layout_toRightOf="@+id/lastLoginTime"
                     android:paddingLeft="10dp"
-                    android:layout_below="@+id/setting_tv_account"
+                    android:layout_below="@+id/mine_tv_username"
                     android:text="2021年6月26日" />
             </RelativeLayout>
         </LinearLayout>
@@ -82,7 +82,7 @@
             android:background="@color/black"></View>
 
         <LinearLayout
-            android:id="@+id/setting_ll_history"
+            android:id="@+id/mine_ll_bianqian"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:baselineAligned="false"
@@ -161,10 +161,10 @@
 <!--                android:gravity="center_vertical"-->
 <!--                style="@style/MyText2"></TextView>-->
 <!--        </LinearLayout>-->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/black"></View>
+<!--        <View-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="1dp"-->
+<!--            android:background="@color/black"></View>-->
     </LinearLayout>
 
 

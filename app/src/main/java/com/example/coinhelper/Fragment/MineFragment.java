@@ -1,5 +1,6 @@
 package com.example.coinhelper.Fragment;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
@@ -7,8 +8,14 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
+import com.example.coinhelper.Activity.LoginActivity;
+import com.example.coinhelper.Activity.MainActivity;
+import com.example.coinhelper.Activity.NoteActivity;
 import com.example.coinhelper.R;
+import com.example.coinhelper.utils.MySesseion;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -25,6 +32,9 @@ public class MineFragment extends Fragment {
     // TODO: Rename and change types of parameters
     private String mParam1;
     private String mParam2;
+    private TextView usernameView;
+    private TextView lastLoginView;
+    private LinearLayout bianqianView;
 
     public MineFragment() {
         // Required empty public constructor
@@ -60,7 +70,25 @@ public class MineFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_mine, container, false);
+        InitView(view);
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_mine, container, false);
+        return view;
     }
+    public void InitView(View view){
+        usernameView = view.findViewById(R.id.mine_tv_username);
+        lastLoginView = view.findViewById(R.id.fragmentSetting_tv_lastLoginTime);
+        usernameView.setText(MySesseion.USER.getUsername());
+        lastLoginView.setText(MySesseion.USER.getRegistrationTime());
+        bianqianView = view.findViewById(R.id.mine_ll_bianqian);
+        bianqianView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(requireContext(), NoteActivity.class));
+                //getActivity().getSupportFragmentManager().beginTransaction().remove(MineFragment.this).commit();
+
+            }
+        });
+    }
+
 }
