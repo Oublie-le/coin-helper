@@ -39,6 +39,7 @@
 
 //        implementation 'com.github.lihangleo2:ChartView:1.0.0'
 //        implementation 'com.github.Victory-Over:SuperChartView:v1.0.0\''
+        implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
 
 
 

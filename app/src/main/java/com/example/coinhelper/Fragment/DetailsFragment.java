@@ -28,6 +28,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.example.coinhelper.Activity.AnalyticsActivity;
 import com.example.coinhelper.Activity.RecordActivity;
 import com.example.coinhelper.Activity.SearchActivity;
 import com.example.coinhelper.Adapter.DetailsAdapter;
@@ -296,8 +297,8 @@ public class DetailsFragment extends Fragment implements View.OnClickListener {
 //        }
         if (v == headerView) {
             // 头布局被点击了
-//            intent = new Intent(this, MonthOrYearCharActivity.class);
-            //          startActivity(intent);
+            intent = new Intent(requireContext(), AnalyticsActivity.class);
+            startActivity(intent);
         }
     }
     @Override

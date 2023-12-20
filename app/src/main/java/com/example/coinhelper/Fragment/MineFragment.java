@@ -105,9 +105,14 @@ public class MineFragment extends Fragment {
                 String filePath = "账单.txt";
                 boolean flag = ExportUtil.exportToTxt(requireContext(),detailsList,filePath);
                 if(flag){
-                    Toast.makeText(requireContext(),"导出成功",Toast.LENGTH_SHORT);
+                    Toast.makeText(requireContext(),"导出成功",Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent();
+                    intent.setAction(Intent.ACTION_SEND);
+                    intent.setType("text/plain"); // 设置文件类型为纯文本文件 (txt)
+                    intent.putExtra(Intent.EXTRA_STREAM, filePath); // 设置文件路径为Uri
+                    startActivity(intent); // 启动分享意图
                 }else{
-                    Toast.makeText(requireContext(),"导出失败",Toast.LENGTH_SHORT);
+                    Toast.makeText(requireContext(),"导出失败",Toast.LENGTH_SHORT).show();
                 }
             }
         });
