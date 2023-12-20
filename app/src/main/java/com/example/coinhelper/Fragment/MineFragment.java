@@ -10,12 +10,18 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.coinhelper.Activity.LoginActivity;
 import com.example.coinhelper.Activity.MainActivity;
 import com.example.coinhelper.Activity.NoteActivity;
+import com.example.coinhelper.Bean.Details;
+import com.example.coinhelper.Manage.DetailsManage;
 import com.example.coinhelper.R;
+import com.example.coinhelper.utils.ExportUtil;
 import com.example.coinhelper.utils.MySesseion;
+
+import java.util.List;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -35,6 +41,7 @@ public class MineFragment extends Fragment {
     private TextView usernameView;
     private TextView lastLoginView;
     private LinearLayout bianqianView;
+    private LinearLayout outputView;
 
     public MineFragment() {
         // Required empty public constructor
@@ -81,6 +88,7 @@ public class MineFragment extends Fragment {
         usernameView.setText(MySesseion.USER.getUsername());
         lastLoginView.setText(MySesseion.USER.getRegistrationTime());
         bianqianView = view.findViewById(R.id.mine_ll_bianqian);
+        outputView = view.findViewById(R.id.output_details);
         bianqianView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -89,6 +97,21 @@ public class MineFragment extends Fragment {
 
             }
         });
+        outputView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                DetailsManage detailsManage = new DetailsManage(requireContext());
+                List<Details> detailsList = detailsManage.getAllDetailsByUsername(MySesseion.USER.getUsername());
+                String filePath = "账单..xls";
+                boolean flag = ExportUtil.exportToExcel(detailsList,filePath);
+                if(flag){
+                    Toast.makeText(requireContext(),"导出成功",Toast.LENGTH_SHORT);
+                }else{
+                    Toast.makeText(requireContext(),"导出失败",Toast.LENGTH_SHORT);
+                }
+            }
+        });
+
     }
 
 }

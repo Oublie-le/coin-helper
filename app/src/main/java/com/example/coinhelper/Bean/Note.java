@@ -6,7 +6,16 @@ public class Note {
     private String title;
     private String body;
     private String date;
-
+    @Override
+    public String toString() {
+        return "Note{" +
+                "id=" + id +
+                ", username='" + username + '\'' +
+                ", title='" + title + '\'' +
+                ", body='" + body + '\'' +
+                ", date='" + date + '\'' +
+                '}';
+    }
     public long getId() {
         return id;
     }

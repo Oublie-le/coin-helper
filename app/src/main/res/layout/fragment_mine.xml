@@ -103,7 +103,34 @@
                 android:layout_marginLeft="20sp"
                 android:layout_gravity="center_vertical"
                 android:gravity="center_vertical"
-                android:text="便签"></TextView>
+                android:text="便        签"></TextView>
+        </LinearLayout>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/black"></View>
+        <LinearLayout
+            android:id="@+id/output_details"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@color/white">
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginLeft="20sp"
+                android:layout_gravity="center_vertical"
+                android:src="@mipmap/output"
+                ></ImageView>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="60dp"
+                android:layout_marginLeft="20sp"
+                android:text="导出账单"
+                android:layout_gravity="center_vertical"
+                android:gravity="center_vertical"
+                style="@style/MyText2"></TextView>
         </LinearLayout>
         <View
             android:layout_width="match_parent"
@@ -126,7 +153,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="60dp"
                 android:layout_marginLeft="20sp"
-                android:text="设置"
+                android:text="设        置"
                 android:layout_gravity="center_vertical"
                 android:gravity="center_vertical"
                 style="@style/MyText2"></TextView>
@@ -138,29 +165,7 @@
 <!--        <View-->
 <!--            android:layout_width="match_parent"-->
 <!--            android:layout_height="20sp"></View>-->
-<!--        <LinearLayout-->
-<!--            android:id="@+id/setting_ll_version"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:orientation="horizontal"-->
-<!--            android:background="@color/white">-->
 
-<!--            <ImageView-->
-<!--                android:layout_width="30dp"-->
-<!--                android:layout_height="30dp"-->
-<!--                android:layout_marginLeft="20sp"-->
-<!--                android:layout_gravity="center_vertical"-->
-<!--                android:src="@mipmap/application"-->
-<!--                android:tint="@color/color_setting_icon"></ImageView>-->
-<!--            <TextView-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:layout_height="60dp"-->
-<!--                android:layout_marginLeft="20sp"-->
-<!--                android:text="版本信息"-->
-<!--                android:layout_gravity="center_vertical"-->
-<!--                android:gravity="center_vertical"-->
-<!--                style="@style/MyText2"></TextView>-->
-<!--        </LinearLayout>-->
 <!--        <View-->
 <!--            android:layout_width="match_parent"-->
 <!--            android:layout_height="1dp"-->
