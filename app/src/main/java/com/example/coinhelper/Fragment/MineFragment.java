@@ -102,8 +102,8 @@ public class MineFragment extends Fragment {
             public void onClick(View v) {
                 DetailsManage detailsManage = new DetailsManage(requireContext());
                 List<Details> detailsList = detailsManage.getAllDetailsByUsername(MySesseion.USER.getUsername());
-                String filePath = "账单..xls";
-                boolean flag = ExportUtil.exportToExcel(detailsList,filePath);
+                String filePath = "账单.txt";
+                boolean flag = ExportUtil.exportToTxt(requireContext(),detailsList,filePath);
                 if(flag){
                     Toast.makeText(requireContext(),"导出成功",Toast.LENGTH_SHORT);
                 }else{

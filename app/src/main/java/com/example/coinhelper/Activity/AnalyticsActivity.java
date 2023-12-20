@@ -4,7 +4,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
 
+
 import com.example.coinhelper.R;
+
+
 
 public class AnalyticsActivity extends AppCompatActivity {
 
@@ -14,4 +17,5 @@ public class AnalyticsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_analytics);
 
     }
+
 }

@@ -3,6 +3,7 @@ pluginManagement {
         google()
         maven {
             url = uri("https://maven.aliyun.com/repository/public")
+            url = uri("https://jitpack.io")
         }
         mavenCentral()
         gradlePluginPortal()
