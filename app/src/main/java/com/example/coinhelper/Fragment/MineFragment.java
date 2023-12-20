@@ -1,5 +1,7 @@
 package com.example.coinhelper.Fragment;
 
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 
@@ -8,6 +10,7 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -16,7 +19,9 @@ import com.example.coinhelper.Activity.LoginActivity;
 import com.example.coinhelper.Activity.MainActivity;
 import com.example.coinhelper.Activity.NoteActivity;
 import com.example.coinhelper.Bean.Details;
+import com.example.coinhelper.Bean.User;
 import com.example.coinhelper.Manage.DetailsManage;
+import com.example.coinhelper.Manage.UserManager;
 import com.example.coinhelper.R;
 import com.example.coinhelper.utils.ExportUtil;
 import com.example.coinhelper.utils.MySesseion;
@@ -42,6 +47,7 @@ public class MineFragment extends Fragment {
     private TextView lastLoginView;
     private LinearLayout bianqianView;
     private LinearLayout outputView;
+    private LinearLayout setPasswordView;
 
     public MineFragment() {
         // Required empty public constructor
@@ -89,6 +95,7 @@ public class MineFragment extends Fragment {
         lastLoginView.setText(MySesseion.USER.getRegistrationTime());
         bianqianView = view.findViewById(R.id.mine_ll_bianqian);
         outputView = view.findViewById(R.id.output_details);
+        setPasswordView = view.findViewById(R.id.setting_ll_setting);
         bianqianView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -102,7 +109,7 @@ public class MineFragment extends Fragment {
             public void onClick(View v) {
                 DetailsManage detailsManage = new DetailsManage(requireContext());
                 List<Details> detailsList = detailsManage.getAllDetailsByUsername(MySesseion.USER.getUsername());
-                String filePath = "账单.txt";
+                String filePath = "Details.txt";
                 boolean flag = ExportUtil.exportToTxt(requireContext(),detailsList,filePath);
                 if(flag){
                     Toast.makeText(requireContext(),"导出成功",Toast.LENGTH_SHORT).show();
@@ -116,6 +123,66 @@ public class MineFragment extends Fragment {
                 }
             }
         });
+        setPasswordView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
+                builder.setTitle("修改密码");
+
+                // 设置布局和视图
+                LayoutInflater inflater = LayoutInflater.from(requireContext());
+                View view = inflater.inflate(R.layout.change_password_layout, null);
+                builder.setView(view);
+
+                // 获取视图中的组件
+                EditText newPasswordEditText = view.findViewById(R.id.editTextNewPassword);
+                EditText oldPasswordEditText = view.findViewById(R.id.oldPassword);
+                EditText confirmPasswordEditText = view.findViewById(R.id.editTextConfirmPassword);
+                UserManager userManager = new UserManager(requireContext());
+
+
+
+                // 添加确定按钮
+                builder.setPositiveButton("确定", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        String newPassword = newPasswordEditText.getText().toString();
+                        String confirmPassword = confirmPasswordEditText.getText().toString();
+                        String oldPassword = oldPasswordEditText.getText().toString();
+                        User user = userManager.login(new User(MySesseion.USER.getUsername(),oldPassword));
+                        if(user==null){
+                            Toast.makeText(requireContext(), "旧密码错误", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                        // 在这里处理密码修改逻辑
+                        if (newPassword.equals(confirmPassword)) {
+                            user.setPassword(newPassword);
+                            userManager.updateUserPassword(user);
+                            Intent intent = new Intent(requireContext(), LoginActivity.class);
+                            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK); // 清除当前任务栈并创建新的任务栈
+                            startActivity(intent);
+                            requireActivity().finish(); // 关闭当前 Activity
+                        } else {
+                            // 密码不匹配，显示错误信息
+                            Toast.makeText(requireContext(), "两次密码不一致", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+
+                // 添加取消按钮
+                builder.setNegativeButton("取消", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                    }
+                });
+
+                // 创建并显示AlertDialog
+                AlertDialog alertDialog = builder.create();
+                alertDialog.show();
+            }
+        });
+
 
     }
 

@@ -1,6 +1,7 @@
 package com.example.coinhelper.Bean;
 
 import com.example.coinhelper.R;
+import com.example.coinhelper.utils.TimeUtility;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -34,12 +35,8 @@ public class User {
         this.username = username;
         this.password = password;
         this.money = 0.0;
-        Date currentDate = new Date();
-        // 使用 SimpleDateFormat 格式化日期时间为字符串
-        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"); // 定义日期时间格式
-        String formattedDateTime = formatter.format(currentDate);
         // 将 formattedDateTime 设置为 registrationTime
-        this.registrationTime = formattedDateTime;
+        this.registrationTime = TimeUtility.getCurrentLocalTime();
         name = "";
         icon = R.mipmap.author;
         gender = "";
