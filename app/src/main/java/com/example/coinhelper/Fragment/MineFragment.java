@@ -3,8 +3,10 @@ package com.example.coinhelper.Fragment;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 
+import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 
 import android.view.LayoutInflater;
@@ -26,6 +28,7 @@ import com.example.coinhelper.R;
 import com.example.coinhelper.utils.ExportUtil;
 import com.example.coinhelper.utils.MySesseion;
 
+import java.io.File;
 import java.util.List;
 
 /**
@@ -114,13 +117,18 @@ public class MineFragment extends Fragment {
                 List<Details> detailsList = detailsManage.getAllDetailsByUsername(MySesseion.USER.getUsername());
                 String filePath = "Details.txt";
                 boolean flag = ExportUtil.exportToTxt(requireContext(),detailsList,filePath);
+//                File file = new File(filePath);
+//                System.out.println("文件路径"+file.getPath());
+//                Uri uri = FileProvider.getUriForFile(requireContext(), "com.example.coinhelper.fileprovider", file);
+
                 if(flag){
                     Toast.makeText(requireContext(),"导出成功",Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent();
-                    intent.setAction(Intent.ACTION_SEND);
-                    intent.setType("text/plain"); // 设置文件类型为纯文本文件 (txt)
-                    intent.putExtra(Intent.EXTRA_STREAM, filePath); // 设置文件路径为Uri
-                    startActivity(Intent.createChooser(intent, "对话框标题"));
+//                    Intent intent = new Intent();
+//                    intent.setAction(Intent.ACTION_SEND);
+//                    intent.setType("text/plain"); // 设置文件类型为纯文本文件 (txt)
+//                    intent.putExtra(Intent.EXTRA_STREAM, uri); // 设置文件路径为Uri
+//                    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+//                    startActivity(Intent.createChooser(intent, "对话框标题"));
 //                    startActivity(intent); // 启动分享意图
                 }else{
                     Toast.makeText(requireContext(),"导出失败",Toast.LENGTH_SHORT).show();

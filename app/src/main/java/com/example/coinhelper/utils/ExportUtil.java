@@ -16,13 +16,13 @@ public class ExportUtil {
         return false;
     }
     public static Boolean exportToTxt(Context context,List<Details> detailsList, String filePath){
-        String head = "\tID\t用户名\t日期\t\t类型\t\t支出/收入\t\t\t 备注\t\t\t\n";
+        String head = "\tID\t\t用户名\t\t\t日期\t\t\t\t类型\t\t支出/收入\t\t\t 备注\t\t\t\n";
         try{
             FileOutputStream fos = context.openFileOutput(filePath, Context.MODE_PRIVATE);
             fos.write(head.getBytes(StandardCharsets.UTF_8));
             for (Details details : detailsList) {
                 String detailsString = String.format(
-                        "\t%d  %s  %s  %s  %.2f  %s\n",
+                        "\t%d          %s     %s    %s    %.2f  %s\n",
                         details.getId(),
                         details.getUsername(),
                         details.getDate(),
