@@ -48,6 +48,7 @@ public class MineFragment extends Fragment {
     private LinearLayout bianqianView;
     private LinearLayout outputView;
     private LinearLayout setPasswordView;
+    private LinearLayout zhuxiaoView;
 
     public MineFragment() {
         // Required empty public constructor
@@ -96,6 +97,8 @@ public class MineFragment extends Fragment {
         bianqianView = view.findViewById(R.id.mine_ll_bianqian);
         outputView = view.findViewById(R.id.output_details);
         setPasswordView = view.findViewById(R.id.setting_ll_setting);
+        zhuxiaoView = view.findViewById(R.id.setting_zhuxiao);
+
         bianqianView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -117,7 +120,8 @@ public class MineFragment extends Fragment {
                     intent.setAction(Intent.ACTION_SEND);
                     intent.setType("text/plain"); // 设置文件类型为纯文本文件 (txt)
                     intent.putExtra(Intent.EXTRA_STREAM, filePath); // 设置文件路径为Uri
-                    startActivity(intent); // 启动分享意图
+                    startActivity(Intent.createChooser(intent, "对话框标题"));
+//                    startActivity(intent); // 启动分享意图
                 }else{
                     Toast.makeText(requireContext(),"导出失败",Toast.LENGTH_SHORT).show();
                 }
@@ -182,7 +186,27 @@ public class MineFragment extends Fragment {
                 alertDialog.show();
             }
         });
-
+        zhuxiaoView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                androidx.appcompat.app.AlertDialog.Builder builder = new androidx.appcompat.app.AlertDialog.Builder(requireContext());
+                builder.setTitle("提示信息").setMessage("您确定要注销账号吗")
+                        .setNegativeButton("取消" , null)
+                        .setPositiveButton("确定", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                UserManager userManager = new UserManager(requireContext());
+                                userManager.deleteUser(MySesseion.USER.getUsername());
+                                Toast.makeText(requireContext(), "注销成功", Toast.LENGTH_SHORT).show();
+                                Intent intent = new Intent(requireContext(), LoginActivity.class);
+                                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK); // 清除当前任务栈并创建新的任务栈
+                                startActivity(intent);
+                                requireActivity().finish(); // 关闭当前 Activity
+                            }
+                        });
+                builder.create().show();
+            }
+        });
 
     }
 

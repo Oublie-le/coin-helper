@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 
 import com.example.coinhelper.Bean.User;
 import com.example.coinhelper.db.UserDBHelper;
+import com.example.coinhelper.utils.MD5;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -29,7 +30,7 @@ public class UserManager {
     public long addUser(@NonNull User user) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         ContentValues values = new ContentValues();
-
+        user.setPassword(MD5.getMD5(user.getPassword()));
         values.put(UserDBHelper.COLUMN_USERNAME, user.getUsername());
         values.put(UserDBHelper.COLUMN_PASSWORD, user.getPassword());
         values.put(UserDBHelper.COLUMN_NAME, user.getName());
@@ -93,13 +94,15 @@ public class UserManager {
 
     // 删除用户
     public void deleteUser(String username) {
+
         SQLiteDatabase db = dbHelper.getWritableDatabase();
+        db.execSQL("PRAGMA foreign_keys = ON;");
         db.delete(UserDBHelper.TABLE_NAME, UserDBHelper.COLUMN_USERNAME + " = ?", new String[]{username});
         db.close();
     }
     @SuppressLint("Range")
     public User login(@NonNull User user) {
-
+        user.setPassword(MD5.getMD5(user.getPassword()));
         // 获取可读数据库连接
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
@@ -150,6 +153,7 @@ public class UserManager {
     public int updateUserPassword(@NonNull User user) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         ContentValues values = new ContentValues();
+        user.setPassword(MD5.getMD5(user.getPassword()));
         // 更新用户信息
         values.put(UserDBHelper.COLUMN_PASSWORD, user.getPassword());
 //        values.put(UserDBHelper.COLUMN_NAME, user.getName());

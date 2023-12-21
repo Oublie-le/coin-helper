@@ -59,13 +59,13 @@ public class TypeDBHelper extends SQLiteOpenHelper {
         // 执行数据插入操作
         // ...
         db.execSQL(sql , new Object[]{"餐饮" , R.mipmap.ic_canyin , R.mipmap.ic_canyin_fs , 0});
-        db.execSQL(sql , new Object[]{"交通" , R.mipmap.ic_jiaotong , R.mipmap.ic_lingshi_fs , 0});
+        db.execSQL(sql , new Object[]{"交通" , R.mipmap.ic_jiaotong , R.mipmap.ic_jiaotong_fs , 0});
         db.execSQL(sql , new Object[]{"购物" , R.mipmap.ic_gouwu , R.mipmap.ic_gouwu_fs , 0});
         db.execSQL(sql , new Object[]{"服饰" , R.mipmap.ic_fushi , R.mipmap.ic_fushi_fs , 0});
         db.execSQL(sql , new Object[]{"日用品" , R.mipmap.ic_riyongpin , R.mipmap.ic_riyongpin_fs , 0});
         db.execSQL(sql , new Object[]{"娱乐" , R.mipmap.ic_yule , R.mipmap.ic_yule_fs , 0});
         db.execSQL(sql , new Object[]{"零食" , R.mipmap.ic_lingshi , R.mipmap.ic_lingshi_fs , 0});
-        db.execSQL(sql , new Object[]{"烟酒茶" , R.mipmap.ic_yanjiu_fs , R.mipmap.ic_yanjiu_fs, 0});
+        db.execSQL(sql , new Object[]{"烟酒茶" , R.mipmap.ic_yanjiu , R.mipmap.ic_yanjiu_fs, 0});
         db.execSQL(sql , new Object[]{"学习" , R.mipmap.ic_xuexi , R.mipmap.ic_xuexi_fs , 0});
         db.execSQL(sql , new Object[]{"医疗" , R.mipmap.ic_yiliao , R.mipmap.ic_yiliao_fs , 0});
         db.execSQL(sql , new Object[]{"住宅" , R.mipmap.ic_zhufang , R.mipmap.ic_zhufang_fs , 0});

@@ -21,7 +21,8 @@ public class NoteDBHelper extends SQLiteOpenHelper {
                     COLUMN_USERNAME + " TEXT," +
                     COLUMN_TITLE + " TEXT," +
                     COLUMN_BODY + " TEXT," +
-                    COLUMN_DATE + " TEXT" +
+                    COLUMN_DATE + " TEXT," +
+                    "FOREIGN KEY (" + COLUMN_USERNAME + ") REFERENCES user_table(username) ON DELETE CASCADE ON UPDATE CASCADE"+
                     ")";
 
     public NoteDBHelper(Context context) {

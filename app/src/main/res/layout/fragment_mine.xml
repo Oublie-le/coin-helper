@@ -162,6 +162,32 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:background="@color/black"></View>
+        <LinearLayout
+            android:id="@+id/setting_zhuxiao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="@color/white">
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginLeft="20sp"
+                android:layout_gravity="center_vertical"
+                android:src="@mipmap/zhuxiao"></ImageView>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="60dp"
+                android:layout_marginLeft="20sp"
+                android:text="注销账号"
+                android:layout_gravity="center_vertical"
+                android:gravity="center_vertical"
+                style="@style/MyText2"></TextView>
+        </LinearLayout>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/black"></View>
 <!--        <View-->
 <!--            android:layout_width="match_parent"-->
 <!--            android:layout_height="20sp"></View>-->

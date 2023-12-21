@@ -40,4 +40,5 @@
     <string name="type_manager">类别管理</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="app_name_note">CoinHelper-便签</string>
 </resources>

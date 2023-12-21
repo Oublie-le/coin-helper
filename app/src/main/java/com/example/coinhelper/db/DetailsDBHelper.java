@@ -30,7 +30,11 @@ public class DetailsDBHelper extends SQLiteOpenHelper {
     public DetailsDBHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
-
+    @Override
+    public void onConfigure(SQLiteDatabase db) {
+        super.onConfigure(db);
+        db.setForeignKeyConstraintsEnabled(true);
+    }
     @Override
     public void onCreate(SQLiteDatabase db) {
 //        String CREATE_DETAILS_TABLE = "CREATE TABLE " + TABLE_DETAILS + "("
