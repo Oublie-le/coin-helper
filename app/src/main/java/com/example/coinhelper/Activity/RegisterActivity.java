@@ -45,10 +45,6 @@ public class RegisterActivity extends AppCompatActivity {
                     UserManager userManager = new UserManager(RegisterActivity.this);
                     long status = userManager.addUser(user);
                     if(status<0){
-                        /**
-                         *
-                         *可能账号密码为空
-                         * */
                         Toast.makeText(RegisterActivity.this, "该用户已存在", Toast.LENGTH_LONG).show();
                     }else{
                         Toast.makeText(RegisterActivity.this, "注册成功", Toast.LENGTH_LONG).show();

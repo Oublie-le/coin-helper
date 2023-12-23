@@ -40,7 +40,6 @@ public class LoginActivity extends AppCompatActivity {
                 startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
             }
         });
-
         Button buttonLogin = findViewById(R.id.buttonLogin);
         buttonLogin.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -70,9 +69,6 @@ public class LoginActivity extends AppCompatActivity {
                     Toast.makeText(LoginActivity.this, "账号或密码错误", Toast.LENGTH_LONG).show();
                     Log.e(TAG, "账号或密码错误");
                 }
-                // 这里添加登录验证的逻辑代码
-                // 检查输入的邮箱和密码是否有效
-                // 如果有效，可以跳转到下一个页面或执行相关操作
             }
         });
     }

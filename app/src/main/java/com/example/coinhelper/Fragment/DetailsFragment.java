@@ -278,23 +278,15 @@ public class DetailsFragment extends Fragment implements View.OnClickListener {
         int id = v.getId();
         if (id == R.id.main_iv_search) {
             System.out.println("查询按钮");
-            intent = new Intent(requireContext(), SearchActivity.class);
-            startActivity(intent);
+//            intent = new Intent(requireContext(), SearchActivity.class);
+//            startActivity(intent);
         } else if (id == R.id.main_btn_edit) {
             System.out.println("记一笔");
             // 在 DetailsFragment 中的某个方法中
             intent = new Intent(requireContext(), RecordActivity.class);
             startActivity(intent);
         }
-//        } else if (id == R.id.main_btn_more) {}
-//            MoreDialog moreDialog = new MoreDialog(this);
-//            moreDialog.show();
-//            moreDialog.setDialogSize();
-//        } else if (id == R.id.item_mainlv_top_tv_budget) {
-//            showBudgetDialog();
-//        } else if (id == R.id.item_mainlv_top_iv_hide) {// 切换TextView明文和密文
-//            toggleShow();
-//        }
+
         if (v == headerView) {
             // 头布局被点击了
             intent = new Intent(requireContext(), AnalyticsActivity.class);
