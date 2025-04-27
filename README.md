@@ -1,6 +1,3 @@
-以下是上述完善后内容对应的 Markdown 代码：
-
-```markdown
 # CoinHelper
 
 ## 一、介绍
@@ -36,4 +33,3 @@ CoinHelper 的软件架构采用了先进且稳定的设计理念，以确保系
 4. **GVP（Gitee 最有价值开源项目）**：[GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目。关注 GVP 项目，可以了解行业内的领先技术和优秀实践，为 CoinHelper 的发展提供方向和借鉴。
 5. **Gitee 官方使用手册**：Gitee 官方提供了详细的使用手册 [https://gitee.com/help](https://gitee.com/help)，在使用 Gitee 进行项目管理和开发过程中遇到任何问题，都可以在这里找到相应的解决方案和操作指南。
 6. **Gitee 封面人物**：Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)。通过了解这些优秀会员的经验和故事，可以激励自己在开源领域不断探索和进步。 
-``` 
